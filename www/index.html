@@ -38,6 +38,26 @@ input,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid var(-
 .opt{display:block;width:100%;margin:6px 0;direction:ltr}
 .bar{height:8px;background:var(--bd);border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
 details{margin:12px 0}
+:root{--bg:#f3f1ec;--card:#fff;--tx:#1d2733;--mut:#6b7686;--ac:#e8590c;--bd:#e7e2d8;--ok:#2b8a3e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151c;--card:#19212c;--tx:#eef2f7;--mut:#9aa7b8;--ac:#ff922b;--bd:#2a3442;--ok:#69db7c}}
+:root[data-theme="dark"]{--bg:#10151c;--card:#19212c;--tx:#eef2f7;--mut:#9aa7b8;--ac:#ff922b;--bd:#2a3442;--ok:#69db7c}
+.top{margin:-12px -14px 16px;padding:20px 22px 26px;background:linear-gradient(135deg,#17324d,#2b5d8c);color:#fff;border-radius:0 0 28px 28px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 8px 24px rgba(23,50,77,.25)}
+.top .brand{font-size:22px;font-weight:800}.top .sub{font-size:13px;opacity:.8;direction:ltr;text-align:right;margin-top:2px}.top .flag{font-size:36px}
+.card{border-radius:22px;box-shadow:0 8px 24px rgba(20,35,55,.08);padding:26px 20px}
+.nl{font-size:32px}
+button.b:not(.g){background:linear-gradient(135deg,#f76707,#e8590c);border-radius:14px;font-weight:700;box-shadow:0 4px 12px rgba(232,89,12,.3)}
+button.g{border-radius:14px;font-size:17px}
+nav{border:0;border-radius:22px 22px 0 0;box-shadow:0 -6px 20px rgba(0,0,0,.1)}
+nav button{font-size:12px;padding:8px 2px 10px}
+.bar{height:10px}.bar i{background:linear-gradient(90deg,#f76707,#ffa94d)}
+.fb{text-align:center;border-top:1px dashed var(--bd);margin-top:16px;padding-top:12px}
+.seg{display:flex;gap:6px;margin:6px 0 10px}.seg button{flex:1;padding:11px 4px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--mut);font-size:14px}.seg button.on{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:700}
+.foot{text-align:center;color:var(--mut);font-size:12px;margin:22px 0 6px}
+.blank{display:inline-block;min-width:60px;border-bottom:3px solid var(--ac)}
+.good{color:var(--ok);font-weight:700}.bad{color:var(--no);font-weight:700}
+.top .sub{text-align:start}.top .lg{background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:50%;width:42px;height:42px;font-size:20px;margin-inline-start:12px;flex:none}
+#lgo{position:fixed;inset:0;background:rgba(10,20,30,.72);display:flex;align-items:center;justify-content:center;z-index:99}
+.lgc{background:var(--card);padding:24px;border-radius:22px;width:min(88%,340px);text-align:center}.lgc h2{font-size:17px;margin:0 0 10px}.lgc button{display:block;width:100%;margin:8px 0}
 </style>
 </head>
 <body>
@@ -239,9 +259,223 @@ const RD={on:false,times:["10:00","15:00","20:00"]};
 const LN=()=>window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications;
 function remUI(){const r=S.get("rem",RD);return`<div class="card" style="text-align:right">${LN()?"":'<p class="mut">التذكيرات تعمل داخل تطبيق الأندرويد (APK) فقط.</p>'}<label><input type="checkbox" id="ron" ${r.on?"checked":""} style="width:auto"> تفعيل التذكيرات اليومية</label><p class="mut">أوقات التذكير (حتى 4 مرات يوميًا):</p>${[0,1,2,3].map(i=>`<input type="time" id="rt${i}" value="${r.times[i]||""}">`).join("")}<button class="b" onclick="saveRem()">حفظ</button><p class="mut">يصلك إشعار بكلمة عشوائية، وعند الضغط عليه يفتح التطبيق على الاختبار. تُجدَّد الجداول كلما فتحت التطبيق (7 أيام قادمة).</p></div>`}
 async function saveRem(){const times=[0,1,2,3].map(i=>$("#rt"+i).value).filter(Boolean);S.set("rem",{on:$("#ron").checked,times});await schedule(true);alert("تم الحفظ")}
-async function schedule(ask){const L=LN();if(!L)return;const r=S.get("rem",RD);try{const pd=await L.getPending();if(pd.notifications.length)await L.cancel({notifications:pd.notifications});if(!r.on)return;const p=await L.requestPermissions();if(p.display!=="granted"){if(ask)alert("اسمح بالإشعارات للتطبيق من إعدادات الموبايل");return}const a=all(),ns=[];let id=1;for(let d=0;d<7;d++)for(const t of r.times){const[h,m]=t.split(":").map(Number);const at=new Date();at.setDate(at.getDate()+d);at.setHours(h,m,0,0);if(at<=new Date())continue;const v=a[Math.floor(Math.random()*a.length)];ns.push({id:id++,title:"🇳🇱 وقت المراجعة",body:"ما معنى: "+v.i.replace(/[\[\]]/g,"")+"؟ اضغط لاختبار سريع",schedule:{at,allowWhileIdle:true}})}if(ns.length)await L.schedule({notifications:ns})}catch(e){if(ask)alert("تعذر ضبط التذكير")}}
+async function schedule(ask){const L=LN();if(!L)return;const r=S.get("rem",RD);try{const pd=await L.getPending();if(pd.notifications.length)await L.cancel({notifications:pd.notifications});if(!r.on)return;const p=await L.requestPermissions();if(p.display!=="granted"){if(ask)alert("اسمح بالإشعارات للتطبيق من إعدادات الموبايل");return}const a=all(),ns=[];let id=1;for(let d=0;d<7;d++)for(const t of r.times){const[h,m]=t.split(":").map(Number);const at=new Date();at.setDate(at.getDate()+d);at.setHours(h,m,0,0);if(at<=new Date())continue;const v=a[Math.floor(Math.random()*a.length)];ns.push({id:id++,title:"🇳🇱 "+tr("وقت المراجعة"),body:tr("ما معنى: "+v.i.replace(/[\[\]]/g,"")+"؟ اضغط لاختبار سريع"),schedule:{at,allowWhileIdle:true}})}if(ns.length)await L.schedule({notifications:ns})}catch(e){if(ask)alert("تعذر ضبط التذكير")}}
 function initRem(){const L=LN();if(L){try{L.addListener("localNotificationActionPerformed",()=>{tab="quiz";quiz=null;document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x.dataset.t=="quiz"));draw()})}catch(e){}}schedule()}
-pick();draw();initRem();
+const sh=a=>[...a].sort(()=>Math.random()-.5),cl=s=>String(s).replace(/[\[\]]/g,""),PL=["op","aan","van","over","met","voor","naar","tegen","tot","in","om","uit"];
+let qm="choice";
+const prepOf=v=>(String(v.i).match(/\[(.*?)\]/)||[])[1],bre=p=>new RegExp("(^|[^A-Za-zëï])"+p+"(?![A-Za-zëï])","i"),fillOk=v=>prepOf(v)&&bre(prepOf(v)).test(v.e),norm=s=>String(s).toLowerCase().replace(/[\[\]]/g,"").replace(/\(.*?\)/g,"").replace(/\s+/g," ").trim();
+function mkQ(){const a=all(),pool=qm=="fill"?a.filter(fillOk):a;if(pool.length<4)return null;return{m:qm,n:0,s:0,qs:sh(pool).slice(0,10).map(v=>({v,done:null,o:qm=="choice"?sh([v,...sh(a.filter(x=>x!==v)).slice(0,3)]):qm=="fill"?sh([prepOf(v),...sh(PL.filter(p=>p!=prepOf(v))).slice(0,3)]):null}))}}
+function fb(v){return`<div class="fb"><div class="nl" style="font-size:22px">${title(v)}</div><div class="ar">${esc(v.a)}</div>${v.en?`<div class="forms">${esc(v.en)}</div>`:""}<div class="ex">${esc(v.e)} <button class="sp" onclick="say(${esc(JSON.stringify(v.e))})">🔊</button></div><div class="exa">${esc(v.ea)}</div></div>`}
+function qz(){
+const seg=`<div class="seg">${[["choice","اختيار"],["type","كتابة"],["fill","أكمل الجملة"]].map(([k,t])=>`<button class="${qm==k?"on":""}" onclick="qm='${k}';quiz=null;draw()">${t}</button>`).join("")}</div>`;
+if(!quiz||quiz.m!=qm)quiz=mkQ();
+if(!quiz)return seg+`<div class="card">لا توجد أسئلة كافية لهذا الوضع.</div>`;
+if(quiz.n>=quiz.qs.length)return seg+`<div class="card"><div class="nl">${quiz.s} / ${quiz.qs.length}</div><p>${quiz.s>=8?"ممتاز! 🌟":quiz.s>=5?"جيد، كرر المحاولة 👍":"استمر في التدريب 💪"}</p><button class="b" onclick="quiz=null;draw()">اختبار جديد</button></div>`;
+const x=quiz.qs[quiz.n],v=x.v,d=x.done!=null;let b;
+if(qm=="choice")b=`<div class="ar" style="font-size:26px">${esc(v.a)}</div><p class="mut">ما الفعل الهولندي؟</p>`+x.o.map((o,k)=>`<button class="b g opt ${d?(o===v?"ok":(x.pick===k?"no":"")):""}" onclick="ans(${k})">${esc(cl(o.i))}</button>`).join("");
+else if(qm=="type")b=`<div class="ar" style="font-size:26px">${esc(v.a)}</div>${v.en?`<div class="forms">${esc(v.en)}</div>`:""}<p class="mut">اكتب الفعل بالهولندية</p><input id="ti" dir="ltr" autocomplete="off" autocapitalize="off" ${d?"disabled":""} value="${esc(x.ans||"")}" onkeydown="if(event.key=='Enter')chk()">${d?`<p class="${x.ok?"good":"bad"}">${x.ok?"صحيح ✅":"الصحيح: "+esc(cl(v.i))}</p>`:`<button class="b" onclick="chk()">تحقق</button>`}`;
+else b=`<div class="ex" style="font-size:20px">${esc(v.e).replace(bre(prepOf(v)),(m,g)=>g+'<span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;</span>')}</div><div class="exa">${esc(v.ea)}</div><p class="mut">اختر الكلمة الصحيحة</p>`+x.o.map((o,k)=>`<button class="b g opt ${d?(o==prepOf(v)?"ok":(x.pick===k?"no":"")):""}" onclick="ans(${k})">${esc(o)}</button>`).join("");
+return seg+`<div class="mut">السؤال ${quiz.n+1} من ${quiz.qs.length}</div><div class="card">${b}${d?fb(v)+`<button class="b" onclick="quiz.n++;draw()">التالي</button>`:""}</div>`}
+function ans(k){const x=quiz.qs[quiz.n];if(x.done!=null)return;x.pick=k;x.ok=qm=="fill"?x.o[k]==prepOf(x.v):x.o[k]===x.v;fin(x)}
+function chk(){const x=quiz.qs[quiz.n];if(x.done!=null)return;x.ans=$("#ti").value;x.ok=norm(x.ans)==norm(x.v.i);fin(x)}
+function fin(x){x.done=1;if(x.ok)quiz.s++;else{prog[x.v.i]={b:0,d:Date.now()};S.set("prog",prog)}say(cl(x.v.i).replace(/ \(.*\)/,""));draw()}
+const L0=list;
+list=function(){return L0()+`<details><summary>ℹ️ حول التطبيق</summary><input id="ow" placeholder="اسم المصمم / المطوّر" value="${esc(S.get("owner",""))}"><button class="b" onclick="S.set('owner',$('#ow').value.trim());foot()">حفظ</button><p class="mut">تصميم وتطوير صاحب التطبيق. جميع الحقوق محفوظة © 2026. لا يجوز نسخ التطبيق أو توزيعه دون إذن.</p></details>`};
+function foot(){const o=S.get("owner","");$("#foot").textContent="© 2026"+(o?" · تصميم وتطوير: "+o:"")+" · جميع الحقوق محفوظة"}
+function dress(){const h=document.querySelector("h1");if(h)h.outerHTML=`<header class="top"><div><div class="brand">أفعال هولندية</div><div class="sub">Nederlandse werkwoorden</div></div><div class="flag">🇳🇱</div></header>`;const IC={study:"🗂️",quiz:"🧠",list:"📚",rem:"⏰"};document.querySelectorAll("nav button").forEach(b=>{b.innerHTML=`<span style="font-size:20px;display:block">${IC[b.dataset.t]}</span>`+b.textContent.replace("⏰","").trim()});app.insertAdjacentHTML("afterend",'<div id="foot" class="foot"></div>');foot()}
+let LG=S.get("lang","ar");
+const TX={en:{},tr:{},fa:{}};
+function addLang(c,t){t.trim().split("\n").forEach(l=>{const[k,m,s]=l.split("|");TX[c][k]=[m,s]})}
+addLang("en",`afhangen (van)|to depend on|It depends on the weather.
+afzetten|to drop off|Can you drop me off at the station?
+zich afvragen|to wonder|I wonder why he isn’t responding.
+afhalen|to pick up|I’ll pick up the package tomorrow.
+afmaken|to finish|I have to finish my work.
+opbellen|to call (by phone)|I’ll call you tomorrow.
+opruimen|to tidy up|I’m tidying up my room.
+meenemen|to take along|Take your umbrella with you.
+uitleggen|to explain|Can you explain it?
+zijn|to be|I am tired.
+hebben|to have|I have a bike.
+gaan|to go|I’m going home.
+komen|to come|He’s coming tomorrow.
+doen|to do|What are you doing?
+maken|to make|She is making the food.
+zien|to see|I’ll see you tomorrow.
+kijken|to look / to watch|We are watching a movie.
+weten|to know (a fact)|I don’t know.
+kennen|to know (a person)|I know him well.
+willen|to want|I want water.
+kunnen|to be able to|Can you help me?
+moeten|to have to|I have to work.
+mogen|to be allowed to|May I come in?
+nemen|to take|I take the bus.
+geven|to give|Give me the book.
+vinden|to find / to think|I like it.
+denken|to think|I’m thinking of you.
+spreken|to speak|Do you speak Dutch?
+schrijven|to write|I’m writing a letter.
+lezen|to read|She is reading a book.
+eten|to eat|We are eating rice.
+drinken|to drink|I’m drinking tea.
+slapen|to sleep|The baby is sleeping.
+werken|to work|I work every day.
+wonen|to live (reside)|I live in the Netherlands.
+leren|to learn / to teach|I’m learning Dutch.
+begrijpen|to understand|I understand.
+beginnen|to begin|The lesson starts now.
+blijven|to stay|I’m staying home.
+wachten op||I’m waiting for the bus.
+denken aan||I’m thinking about my future.
+dromen van||I dream of a house of my own.
+praten over||We talk about work.
+praten met||I talk to my neighbor.
+luisteren naar||I’m listening to music.
+kijken naar||Look at that photo!
+zoeken naar||I’m looking for my keys.
+vragen naar||He asks about the price.
+houden van||I love coffee.
+geloven in||I believe in you.
+beginnen met||We start with the lesson.
+stoppen met||He is quitting smoking.
+meedoen aan||Are you joining the quiz?
+deelnemen aan||They are taking part in the course.
+zich voorbereiden op||You need to prepare well for the conversation.
+zich concentreren op||I focus on my work.
+zich interesseren voor||I’m interested in history.
+zich zorgen maken over||She worries about her children.
+rekenen op||You can count on me.
+vertrouwen op||I trust my team.
+hopen op||I’m hoping for nice weather.
+reageren op||He doesn’t respond to my message.
+antwoorden op||Can you answer the question?
+voldoen aan||You must meet the requirements.
+bijdragen aan||I want to contribute to this project.
+meewerken aan||Everyone is working together on the plan.
+werken aan||I’m working on the project.
+twijfelen aan||I doubt his words.
+de voorkeur geven aan||I prefer tea.
+zich aanpassen aan||We have to adapt to the new situation.
+wennen aan||I’m getting used to the cold weather.
+vasthouden aan||He sticks to his opinion.
+herinneren aan||This song reminds me of the old days.
+zich ergeren aan||I’m annoyed by this behavior.
+lachen om||We laugh at the joke.
+zich schamen voor||I’m ashamed of my mistake.
+bedanken voor||I thank you for the help.
+zorgen voor||She takes care of her mother.
+kiezen voor||I choose the train.
+waarschuwen voor||He warns about the danger.
+beschermen tegen||The coat protects against the cold.
+bestaan uit||The team consists of five people.
+blijken uit||That is evident from the figures.
+lijden aan||He suffers from insomnia.
+herstellen van||She is recovering from the surgery.
+genieten van||We enjoy the sun.
+profiteren van||You benefit from the discount.
+gebruikmaken van||I use the app.
+afspreken met||I’m meeting my colleague tomorrow.
+overleggen met||We first need to consult each other on this.
+samenwerken met||We work together with the municipality.
+vergelijken met||Compare this with the previous one.
+omgaan met||How do you deal with stress?
+rekening houden met||You must take the residents into account.
+te maken hebben met||This has nothing to do with you.
+instemmen met||He agrees with the proposal.
+in verband staan met||This is related to the accident.
+zich bemoeien met||Don’t interfere.
+beschikken over||We have a large hall at our disposal.
+gaan over||This meeting is about the new plans.
+klachten hebben over||They have complaints about the food.
+zich verbazen over||I’m surprised at the price.
+beslissen over||Who decides on the schedule?
+discussiëren over||We discuss politics.
+zich uitspreken over||He gives his opinion on the plan.
+onderhandelen over||They are negotiating the price.
+informeren naar||I’m inquiring about the opening hours.
+verwijzen naar||The doctor refers me to a specialist.
+verlangen naar||I long for the summer.
+terugdenken aan||I often think back to that time.
+zich richten op||The company targets young people.
+invloed hebben op||The weather affects my mood.
+zich baseren op||I base myself on the facts.
+leiden tot||This can lead to problems.
+zich beperken tot||We have to limit ourselves to the most important points.
+behoren tot||He is one of the best players.
+bijdragen tot||This contributes to the success.
+overgaan tot||We proceed to a vote.
+zich verzetten tegen||They oppose the plan.
+opkomen tegen||He stands up against injustice.
+waarschuwen tegen||Experts warn against too much sugar.
+aanlopen tegen||We are running into a problem.
+zich verdedigen tegen||He defends himself against the accusation.
+verschillen van||My opinion differs from yours.
+afwijken van||This deviates from the plan.
+uitgaan van||We start from these figures.
+beschuldigen van||They accuse him of theft.
+overtuigen van||I convince him of my idea.
+betwijfelen of||I doubt whether he will come.
+zich afvragen of||I wonder whether it is true.
+ervan uitgaan dat||I assume everything will be fine.
+zich realiseren dat||I realize that I’m late.
+ervoor zorgen dat||We must make sure everyone is on time.
+voorkomen dat||We want to prevent it from going wrong.
+verwachten dat||I expect him to call.
+vaststellen dat||We note that there is an error.
+concluderen dat||I conclude that it works.
+aangeven dat||He indicates that he needs help.`);
+function applyLang(){for(const v of BASE.concat(PREP,custom)){if(v.a0===undefined){v.a0=v.a;v.ea0=v.ea;v.en0=v.en}const k=cl(v.i),E=TX.en[k]||[],X=(TX[LG]||{})[k]||[];if(LG=="ar"){v.a=v.a0;v.ea=v.ea0;v.en=v.en0}else{v.a=X[0]||E[0]||v.en0||v.a0;v.ea=X[1]||E[1]||v.ea0;v.en=""}}}
+const UI=[
+["=بطاقات","Cards","Kartlar","کارت‌ها"],["=اختبار","Quiz","Test","آزمون"],["=القائمة","List","Liste","فهرست"],["=تذكير","Reminders","Hatırlatıcı","یادآور"],
+["أفعال هولندية","Dutch Verbs","Hollandaca Fiiller","افعال هلندی"],
+["محفوظ جيدًا: ","Well learned: ","İyi öğrenilen: ","خوب یادگرفته: "],
+["^🎉 أنهيت","🎉 You finished today’s cards. Come back later to review.","🎉 Bugünün kartlarını bitirdin. Tekrar için sonra gel.","🎉 کارت‌های امروز تمام شد. بعداً برای مرور برگردید."],
+["اضغط لإظهار المعنى","Tap to show the meaning","Anlamı görmek için dokun","برای دیدن معنی بزنید"],
+["=صعب","Hard","Zor","سخت"],["=متوسط","Medium","Orta","متوسط"],["=سهل","Easy","Kolay","آسان"],
+["متبقي اليوم: ","Left today: ","Bugün kalan: ","باقی‌مانده امروز: "],
+["فعل + حرف جر","Verb + preposition","Fiil + edat","فعل + حرف اضافه"],["فعل انفصالي","Separable verb","Ayrılabilir fiil","فعل جداشدنی"],
+["=اختيار","Choice","Seçenek","گزینه‌ای"],["=كتابة","Typing","Yazma","نوشتن"],["أكمل الجملة","Fill the blank","Boşluğu doldur","جای خالی"],
+["ما الفعل الهولندي؟","Which Dutch verb is it?","Hangi Hollandaca fiil?","کدام فعل هلندی است؟"],
+["اكتب الفعل بالهولندية","Type the Dutch verb","Hollandaca fiili yaz","فعل هلندی را بنویسید"],
+["=تحقق","Check","Kontrol et","بررسی"],["صحيح ✅","Correct ✅","Doğru ✅","درست ✅"],["الصحيح: ","Correct: ","Doğrusu: ","پاسخ درست: "],
+["اختر الكلمة الصحيحة","Choose the right word","Doğru kelimeyi seç","کلمهٔ درست را انتخاب کنید"],
+["=التالي","Next","Sonraki","بعدی"],["ممتاز! 🌟","Excellent! 🌟","Harika! 🌟","عالی! 🌟"],
+["جيد، كرر المحاولة 👍","Good, try again 👍","İyi, tekrar dene 👍","خوب است، دوباره تلاش کنید 👍"],
+["استمر في التدريب 💪","Keep practicing 💪","Çalışmaya devam et 💪","به تمرین ادامه دهید 💪"],
+["=اختبار جديد","New quiz","Yeni test","آزمون جدید"],
+["لا توجد أسئلة كافية لهذا الوضع.","Not enough questions for this mode.","Bu mod için yeterli soru yok.","برای این حالت سؤال کافی نیست."],
+["=بحث…","Search…","Ara…","جستجو…"],["➕ إضافة فعل","➕ Add a verb","➕ Fiil ekle","➕ افزودن فعل"],
+["=المعنى بالعربية","Meaning (your language)","Anlamı (kendi dilin)","معنی (به زبان شما)"],
+["=hebben أو zijn","hebben or zijn","hebben veya zijn","hebben یا zijn"],
+["=جملة مثال بالهولندية","Example sentence in Dutch","Hollandaca örnek cümle","جملهٔ نمونه به هلندی"],
+["=ترجمة الجملة","Sentence translation","Cümle çevirisi","ترجمهٔ جمله"],
+["=حفظ","Save","Kaydet","ذخیره"],["📥 استيراد قائمة","📥 Import a list","📥 Liste içe aktar","📥 وارد کردن فهرست"],
+["^كل سطر:","Each line: infinitief,meaning,verleden,deelwoord,h/z,sentence,translation (or separate with | or Tab)","Her satır: infinitief,anlam,verleden,deelwoord,h/z,cümle,çeviri (veya | ya da Tab ile ayır)","هر خط: infinitief,معنی,verleden,deelwoord,h/z,جمله,ترجمه (یا با | یا Tab جدا کنید)"],
+["=استيراد","Import","İçe aktar","وارد کردن"],
+["اكتب الفعل ومعناه","Enter the verb and its meaning","Fiili ve anlamını yaz","فعل و معنی آن را بنویسید"],
+["^التذكيرات تعمل","Reminders only work inside the Android app (APK).","Hatırlatıcılar yalnızca Android uygulamasında (APK) çalışır.","یادآورها فقط در برنامهٔ اندروید (APK) کار می‌کنند."],
+["تفعيل التذكيرات اليومية","Enable daily reminders","Günlük hatırlatıcıları aç","فعال‌سازی یادآورهای روزانه"],
+["^أوقات التذكير","Reminder times (up to 4 per day):","Hatırlatma saatleri (günde en fazla 4):","زمان‌های یادآوری (حداکثر ۴ بار در روز):"],
+["^يصلك إشعار","You’ll get a notification with a random word; tapping it opens the quiz. The schedule refreshes whenever you open the app (next 7 days).","Rastgele bir kelimeyle bildirim gelir; dokununca test açılır. Program, uygulamayı her açtığında yenilenir (sonraki 7 gün).","با یک واژهٔ تصادفی اعلان می‌گیرید؛ با زدن روی آن آزمون باز می‌شود. برنامه با هر بار باز کردن برنامه تازه می‌شود (۷ روز آینده)."],
+["^اسمح بالإشعارات","Allow notifications for the app in your phone settings","Uygulama için bildirimlere telefon ayarlarından izin ver","در تنظیمات گوشی اجازهٔ اعلان بدهید"],
+["تعذر ضبط التذكير","Couldn’t set the reminder","Hatırlatıcı ayarlanamadı","تنظیم یادآور ممکن نشد"],["=تم الحفظ","Saved","Kaydedildi","ذخیره شد"],
+["ℹ️ حول التطبيق","ℹ️ About the app","ℹ️ Uygulama hakkında","ℹ️ دربارهٔ برنامه"],
+["^اسم المصمم","Designer / developer name","Tasarımcı / geliştirici adı","نام طراح / توسعه‌دهنده"],
+["^تصميم وتطوير صاحب","Designed and developed by the app owner. All rights reserved © 2026. Copying or distributing the app without permission is not allowed.","Uygulama sahibi tarafından tasarlanıp geliştirilmiştir. Tüm hakları saklıdır © 2026. İzinsiz kopyalanamaz veya dağıtılamaz.","طراحی و توسعه توسط مالک برنامه. کلیه حقوق محفوظ است © 2026. کپی یا توزیع بدون اجازه مجاز نیست."],
+["تصميم وتطوير: ","Designed & developed by: ","Tasarım ve geliştirme: ","طراحی و توسعه: "],
+["جميع الحقوق محفوظة","All rights reserved","Tüm hakları saklıdır","کلیه حقوق محفوظ است"],
+["وقت المراجعة","Time to review","Tekrar zamanı","وقت مرور"]];
+const PAT=[[/^السؤال (\d+) من (\d+)$/,"Question $1 of $2","Soru $1 / $2","سؤال $1 از $2"],[/^المتاح: (\d+) فعل$/,"Available: $1 verbs","Mevcut: $1 fiil","موجود: $1 فعل"],[/^تمت إضافة (\d+) فعل$/,"$1 verbs added","$1 fiil eklendi","$1 فعل اضافه شد"],[/^ما معنى: (.*)؟ اضغط لاختبار سريع$/,"What does “$1” mean? Tap for a quick quiz","“$1” ne demek? Hızlı test için dokun","«$1» یعنی چه؟ برای آزمون سریع بزنید"]];
+const SUBS=UI.filter(r=>!"=^".includes(r[0][0])).sort((a,b)=>b[0].length-a[0].length);
+function tr(s){if(LG=="ar")return s;const i={en:1,tr:2,fa:3}[LG],t=s.trim();for(const p of PAT){const m=t.match(p[0]);if(m)return p[i].replace(/\$(\d)/g,(_,n)=>m[n])}for(const r of UI){if(r[0][0]=="="&&t==r[0].slice(1))return r[i];if(r[0][0]=="^"&&t.startsWith(r[0].slice(1)))return r[i]}for(const r of SUBS)s=s.split(r[0]).join(r[i]);return s}
+function xlate(root){if(LG=="ar")return;try{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];let n;while(n=w.nextNode())ns.push(n);ns.forEach(n=>{if(/[\u0600-\u06FF]/.test(n.nodeValue))n.nodeValue=tr(n.nodeValue)});root.querySelectorAll("[placeholder]").forEach(e=>{e.placeholder=tr(e.placeholder)})}catch(e){}}
+const dr0=draw;draw=function(k){dr0(k);xlate(app)};
+const A0=window.alert.bind(window);window.alert=m=>A0(tr(String(m)));
+foot=function(){const o=S.get("owner","");$("#foot").textContent=tr("© 2026"+(o?" · تصميم وتطوير: "+o:"")+" · جميع الحقوق محفوظة")};
+function chrome(){const NA={study:"بطاقات",quiz:"اختبار",list:"القائمة",rem:"تذكير"},IC={study:"🗂️",quiz:"🧠",list:"📚",rem:"⏰"};document.querySelectorAll("nav button").forEach(b=>{b.innerHTML=`<span style="font-size:20px;display:block">${IC[b.dataset.t]}</span>`+tr(NA[b.dataset.t])});const br=document.querySelector(".brand");if(br)br.textContent=tr("أفعال هولندية");const h=document.querySelector(".top");if(h&&!h.querySelector(".lg"))h.insertAdjacentHTML("beforeend",'<button class="lg" onclick="pickLang()">🌐</button>');document.documentElement.setAttribute("dir",LG=="ar"||LG=="fa"?"rtl":"ltr");document.documentElement.setAttribute("lang",LG);document.title=tr("أفعال هولندية");if($("#foot"))foot()}
+function pickLang(){const o=document.createElement("div");o.id="lgo";o.innerHTML=`<div class="lgc"><h2>🌐 Language · اللغة · Dil · زبان</h2>${[["ar","العربية"],["en","English"],["tr","Türkçe"],["fa","فارسی"]].map(([c,n])=>`<button class="b" onclick="setLang('${c}')">${n}</button>`).join("")}</div>`;document.body.appendChild(o)}
+function setLang(c){const o=$("#lgo");if(o)o.remove();LG=c;S.set("lang",c);applyLang();quiz=null;chrome();draw();schedule()}
+applyLang();dress();chrome();pick();draw();initRem();if(!S.get("lang",null))pickLang();
 </script>
 </body>
 </html>
