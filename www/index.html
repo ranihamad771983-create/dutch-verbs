@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e8590c">
+<title>أفعال هولندية</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#faf7f2;--card:#fff;--tx:#222;--mut:#777;--ac:#e8590c;--bd:#e5ded3;--ok:#2b8a3e;--mid:#e67700;--no:#c92a2a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#16130f;--card:#221e18;--tx:#f1ece4;--mut:#a59d90;--ac:#ff922b;--bd:#3a342b;--ok:#69db7c;--mid:#ffc078;--no:#ff8787}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#16130f;--card:#221e18;--tx:#f1ece4;--mut:#a59d90;--ac:#ff922b;--bd:#3a342b;--ok:#69db7c;--mid:#ffc078;--no:#ff8787}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,"Segoe UI",Tahoma,sans-serif;max-width:560px;margin-inline:auto;padding:12px 14px 84px}
+h1{font-size:18px;margin:4px 0 10px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px);max-width:560px;margin:auto}
+nav button{flex:1;border:0;background:none;color:var(--mut);padding:12px 4px;font-size:14px}
+nav button.on{color:var(--ac);font-weight:700}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px;margin:10px 0;text-align:center}
+.nl{font-size:30px;font-weight:700;direction:ltr;margin:6px 0}
+.nl b{color:var(--ac)}
+.ar{font-size:22px;color:var(--ok);margin:8px 0}
+.ex{direction:ltr;font-size:18px;color:var(--ac);margin:10px 0 2px}
+.exa{font-size:16px;color:var(--mut)}
+.forms{direction:ltr;font-size:15px;color:var(--mut);margin:8px 0}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--bd);border-radius:20px;padding:2px 10px;color:var(--mut);margin:2px}
+button.b{border:0;border-radius:12px;padding:13px 16px;font-size:16px;background:var(--ac);color:#fff;margin:4px;min-width:90px}
+button.g{background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+.row{display:flex;gap:6px;justify-content:center}
+.row .b{flex:1;margin:4px 0}
+.ok{background:var(--ok)!important;color:#fff}.mid{background:var(--mid)!important;color:#fff}.no{background:var(--no)!important;color:#fff}
+.sp{border:0;background:none;font-size:24px;color:var(--ac)}
+input,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:16px;margin:4px 0}
+.li{display:flex;justify-content:space-between;gap:8px;padding:10px 4px;border-bottom:1px solid var(--bd)}
+.li span:first-child{direction:ltr;font-weight:600}
+.mut{color:var(--mut);font-size:14px}
+.opt{display:block;width:100%;margin:6px 0;direction:ltr}
+.bar{height:8px;background:var(--bd);border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+details{margin:12px 0}
+</style>
+</head>
+<body>
+<h1>🇳🇱 أفعال هولندية</h1>
+<div id="app"></div>
+<nav>
+<button data-t="study" class="on">بطاقات</button>
+<button data-t="quiz">اختبار</button>
+<button data-t="list">القائمة</button>
+</nav>
+<script>
+// inf|ar|past|pp|aux|ex_nl|ex_ar
+const BASE=`afhangen (van)|يعتمد على|hing af|afgehangen|h|Het hangt af van het weer.|يعتمد ذلك على الطقس.
+afzetten|يُوصِل / يُنزِل|zette af|afgezet|h|Kun je me bij het station afzetten?|هل يمكنك إيصالي إلى المحطة؟
+zich afvragen|يتساءل|vroeg zich af|zich afgevraagd|h|Ik vraag me af waarom hij niet reageert.|أتساءل لماذا لا يرد.
+afhalen|يستلم|haalde af|afgehaald|h|Ik haal het pakket morgen af.|سأستلم الطرد غدًا.
+afmaken|ينهي / يُكمل|maakte af|afgemaakt|h|Ik moet mijn werk afmaken.|يجب أن أنهي عملي.
+opbellen|يتصل هاتفيًا|belde op|opgebeld|h|Ik bel je morgen op.|سأتصل بك غدًا.
+opruimen|يرتّب / ينظّف|ruimde op|opgeruimd|h|Ik ruim mijn kamer op.|أرتّب غرفتي.
+meenemen|يصطحب / يأخذ معه|nam mee|meegenomen|h|Neem je paraplu mee.|خذ مظلتك معك.
+uitleggen|يشرح|legde uit|uitgelegd|h|Kun je het uitleggen?|هل تستطيع شرحه؟
+zijn|يكون|was|geweest|z|Ik ben moe.|أنا متعب.
+hebben|يملك|had|gehad|h|Ik heb een fiets.|لدي دراجة.
+gaan|يذهب|ging|gegaan|z|Ik ga naar huis.|أذهب إلى البيت.
+komen|يأتي|kwam|gekomen|z|Hij komt morgen.|هو يأتي غدًا.
+doen|يفعل|deed|gedaan|h|Wat doe je?|ماذا تفعل؟
+maken|يصنع|maakte|gemaakt|h|Zij maakt het eten.|هي تحضّر الطعام.
+zien|يرى|zag|gezien|h|Ik zie je morgen.|أراك غدًا.
+kijken|ينظر / يشاهد|keek|gekeken|h|Wij kijken naar een film.|نشاهد فيلمًا.
+weten|يعرف (معلومة)|wist|geweten|h|Ik weet het niet.|لا أعرف.
+kennen|يعرف (شخصًا)|kende|gekend|h|Ik ken hem goed.|أعرفه جيدًا.
+willen|يريد|wilde|gewild|h|Ik wil water.|أريد ماءً.
+kunnen|يستطيع|kon|gekund|h|Kun je me helpen?|هل تستطيع مساعدتي؟
+moeten|يجب عليه|moest|gemoeten|h|Ik moet werken.|يجب أن أعمل.
+mogen|يُسمح له|mocht|gemogen|h|Mag ik binnenkomen?|هل يمكنني الدخول؟
+nemen|يأخذ|nam|genomen|h|Ik neem de bus.|آخذ الحافلة.
+geven|يعطي|gaf|gegeven|h|Geef me het boek.|أعطني الكتاب.
+vinden|يجد|vond|gevonden|h|Ik vind het leuk.|يعجبني ذلك.
+denken|يفكّر|dacht|gedacht|h|Ik denk aan jou.|أفكر فيك.
+spreken|يتحدث|sprak|gesproken|h|Spreek je Nederlands?|هل تتحدث الهولندية؟
+schrijven|يكتب|schreef|geschreven|h|Ik schrijf een brief.|أكتب رسالة.
+lezen|يقرأ|las|gelezen|h|Zij leest een boek.|هي تقرأ كتابًا.
+eten|يأكل|at|gegeten|h|Wij eten rijst.|نأكل الأرز.
+drinken|يشرب|dronk|gedronken|h|Ik drink thee.|أشرب الشاي.
+slapen|ينام|sliep|geslapen|h|De baby slaapt.|الطفل نائم.
+werken|يعمل|werkte|gewerkt|h|Ik werk elke dag.|أعمل كل يوم.
+wonen|يسكن|woonde|gewoond|h|Ik woon in Nederland.|أسكن في هولندا.
+leren|يتعلم / يعلّم|leerde|geleerd|h|Ik leer Nederlands.|أتعلم الهولندية.
+begrijpen|يفهم|begreep|begrepen|h|Ik begrijp het.|أفهم.
+beginnen|يبدأ|begon|begonnen|z|De les begint nu.|يبدأ الدرس الآن.
+blijven|يبقى|bleef|gebleven|z|Ik blijf thuis.|أبقى في البيت.`.split("\n").map(l=>{const[i,a,p,pp,x,e,ea]=l.split("|");return{i,a,p,pp,x,e,ea}});
+
+// nl|en|ar|ex_nl|ex_ar  (the preposition is in [brackets])
+const PREP=`wachten [op]|Wait for|ينتظر|Ik wacht op de bus.|أنا أنتظر الحافلة.
+denken [aan]|Think about|يفكر بـ|Ik denk aan mijn toekomst.|أفكر بمستقبلي.
+dromen [van]|Dream of|يحلم بـ|Ik droom van een eigen huis.|أحلم ببيت خاص بي.
+praten [over]|Talk about|يتحدث عن|Wij praten over het werk.|نتحدث عن العمل.
+praten [met]|Talk to|يتحدث مع|Ik praat met mijn buurman.|أتحدث مع جاري.
+luisteren [naar]|Listen to|يستمع إلى|Ik luister naar muziek.|أستمع إلى الموسيقى.
+kijken [naar]|Look at|ينظر إلى|Kijk naar die foto!|انظر إلى تلك الصورة!
+zoeken [naar]|Search for|يبحث عن|Ik zoek naar mijn sleutels.|أبحث عن مفاتيحي.
+vragen [naar]|Ask about|يسأل عن|Hij vraagt naar de prijs.|هو يسأل عن السعر.
+houden [van]|Love / Like|يحب|Ik houd van koffie.|أحب القهوة.
+geloven [in]|Believe in|يؤمن بـ|Ik geloof in jou.|أؤمن بك.
+beginnen [met]|Start with|يبدأ بـ|We beginnen met de les.|نبدأ بالدرس.
+stoppen [met]|Stop doing|يتوقف عن|Hij stopt met roken.|هو يتوقف عن التدخين.
+meedoen [aan]|Participate in|يشارك في|Doe je mee aan de quiz?|هل تشارك في المسابقة؟
+deelnemen [aan]|Take part in|يشارك في (رسميًا)|Zij nemen deel aan de cursus.|هم يشاركون في الدورة.
+zich voorbereiden [op]|Prepare for|يستعد لـ|Je moet je goed voorbereiden op het gesprek.|يجب أن تستعد جيدًا للمحادثة.
+zich concentreren [op]|Concentrate on|يركز على|Ik concentreer me op mijn werk.|أركز على عملي.
+zich interesseren [voor]|Be interested in|يهتم بـ|Ik interesseer me voor geschiedenis.|أهتم بالتاريخ.
+zich zorgen maken [over]|Worry about|يقلق بشأن|Zij maakt zich zorgen over haar kinderen.|هي تقلق على أطفالها.
+rekenen [op]|Count on|يتّكل على|Je kunt op mij rekenen.|يمكنك الاعتماد علي.
+vertrouwen [op]|Trust / Rely on|يثق بـ|Ik vertrouw op mijn team.|أثق بفريقي.
+hopen [op]|Hope for|يأمل بـ|Ik hoop op mooi weer.|آمل بطقس جميل.
+reageren [op]|React to|يتفاعل مع|Hij reageert niet op mijn bericht.|هو لا يرد على رسالتي.
+antwoorden [op]|Answer|يجيب عن|Kun je antwoorden op de vraag?|هل تستطيع الإجابة عن السؤال؟
+voldoen [aan]|Meet / Comply with|يستوفي / يلتزم بـ|Je moet voldoen aan de voorwaarden.|يجب أن تستوفي الشروط.
+bijdragen [aan]|Contribute to|يساهم في|Ik wil bijdragen aan dit project.|أريد المساهمة في هذا المشروع.
+meewerken [aan]|Cooperate on|يعمل مع الآخرين على|Iedereen werkt mee aan het plan.|الجميع يعمل معًا على الخطة.
+werken [aan]|Work on|يعمل على|Ik werk aan het project.|أعمل على المشروع.
+twijfelen [aan]|Doubt|يشك في|Ik twijfel aan zijn woorden.|أشك في كلامه.
+de voorkeur geven [aan]|Prefer|يفضل|Ik geef de voorkeur aan thee.|أفضّل الشاي.
+zich aanpassen [aan]|Adapt to|يتأقلم مع|We moeten ons aanpassen aan de nieuwe situatie.|علينا التأقلم مع الوضع الجديد.
+wennen [aan]|Get used to|يعتاد على|Ik wen aan het koude weer.|أعتاد على الطقس البارد.
+vasthouden [aan]|Stick to|يتمسك بـ|Hij houdt vast aan zijn mening.|هو يتمسك برأيه.
+herinneren [aan]|Remind of|يذكّر بـ|Dit liedje herinnert me aan vroeger.|هذه الأغنية تذكّرني بالماضي.
+zich ergeren [aan]|Be annoyed by|ينزعج من|Ik erger me aan dit gedrag.|أنزعج من هذا التصرف.
+lachen [om]|Laugh at|يضحك على|Wij lachen om de grap.|نضحك على النكتة.
+zich schamen [voor]|Be ashamed of|يشعر بالخجل من|Ik schaam me voor mijn fout.|أخجل من خطئي.
+bedanken [voor]|Thank for|يشكر على|Ik bedank je voor de hulp.|أشكرك على المساعدة.
+zorgen [voor]|Take care of|يعتني بـ|Zij zorgt voor haar moeder.|هي تعتني بأمها.
+kiezen [voor]|Choose|يختار|Ik kies voor de trein.|أختار القطار.
+waarschuwen [voor]|Warn about|يحذر من|Hij waarschuwt voor het gevaar.|هو يحذّر من الخطر.
+beschermen [tegen]|Protect against|يحمي من|De jas beschermt tegen de kou.|المعطف يحمي من البرد.
+bestaan [uit]|Consist of|يتكون من|Het team bestaat uit vijf mensen.|الفريق يتكون من خمسة أشخاص.
+blijken [uit]|Become evident from|يتضح من|Dat blijkt uit de cijfers.|هذا يتضح من الأرقام.
+lijden [aan]|Suffer from|يعاني من|Hij lijdt aan slapeloosheid.|هو يعاني من الأرق.
+herstellen [van]|Recover from|يتعافى من|Zij herstelt van de operatie.|هي تتعافى من العملية.
+genieten [van]|Enjoy|يستمتع بـ|Wij genieten van de zon.|نستمتع بالشمس.
+profiteren [van]|Benefit from|يستفيد من|Jij profiteert van de korting.|أنت تستفيد من الخصم.
+gebruikmaken [van]|Make use of|يستخدم / يستغل|Ik maak gebruik van de app.|أستخدم التطبيق.
+afspreken [met]|Arrange to meet with|يتفق مع / يلتقي بـ|Ik spreek morgen af met mijn collega.|ألتقي بزميلي غدًا.
+overleggen [met]|Consult with|يتشاور مع|We moeten dit eerst met elkaar overleggen.|علينا أن نتشاور حول هذا أولًا.
+samenwerken [met]|Collaborate with|يتعاون مع|Wij werken samen met de gemeente.|نتعاون مع البلدية.
+vergelijken [met]|Compare with|يقارن بـ|Vergelijk dit met het vorige.|قارن هذا بالسابق.
+omgaan [met]|Deal with|يتعامل مع|Hoe ga je om met stress?|كيف تتعامل مع الضغط؟
+rekening houden [met]|Take into account|يأخذ بعين الاعتبار|Je moet rekening houden met de bewoners.|يجب أن تأخذ السكان بعين الاعتبار.
+te maken hebben [met]|Have to do with|له علاقة بـ|Dit heeft niets te maken met jou.|هذا لا علاقة له بك.
+instemmen [met]|Agree with|يوافق على|Hij stemt in met het voorstel.|هو يوافق على الاقتراح.
+in verband staan [met]|Be related to|يرتبط بـ|Dit staat in verband met het ongeluk.|هذا مرتبط بالحادث.
+zich bemoeien [met]|Interfere with|يتدخل في|Bemoei je er niet mee.|لا تتدخل في الأمر.
+beschikken [over]|Have at one’s disposal|يمتلك / يتوفر لديه|Wij beschikken over een grote zaal.|لدينا قاعة كبيرة.
+gaan [over]|Be about|يتعلق بـ|Deze vergadering gaat over de nieuwe plannen.|هذا الاجتماع يتعلق بالخطط الجديدة.
+klachten hebben [over]|Have complaints about|لديه شكاوى بشأن|Zij hebben klachten over het eten.|لديهم شكاوى بشأن الطعام.
+zich verbazen [over]|Be surprised about|يتفاجأ من|Ik verbaas me over de prijs.|أتفاجأ من السعر.
+beslissen [over]|Decide about|يقرر بشأن|Wie beslist over de planning?|من يقرر بشأن الجدول؟
+discussiëren [over]|Discuss|يناقش|Wij discussiëren over politiek.|نناقش السياسة.
+zich uitspreken [over]|Express an opinion about|يعبر عن رأيه بشأن|Hij spreekt zich uit over het plan.|هو يعبّر عن رأيه في الخطة.
+onderhandelen [over]|Negotiate about|يتفاوض بشأن|Zij onderhandelen over de prijs.|هم يتفاوضون على السعر.
+informeren [naar]|Inquire about|يستعلم عن|Ik informeer naar de openingstijden.|أستعلم عن أوقات الدوام.
+verwijzen [naar]|Refer to|يشير إلى / يحيل إلى|De dokter verwijst me naar een specialist.|الطبيب يحيلني إلى أخصائي.
+verlangen [naar]|Long for|يتوق إلى|Ik verlang naar de zomer.|أتوق إلى الصيف.
+terugdenken [aan]|Think back to|يتذكر|Ik denk vaak terug aan die tijd.|أتذكر ذلك الوقت كثيرًا.
+zich richten [op]|Focus on / Target|يوجّه نحو|Het bedrijf richt zich op jongeren.|الشركة تستهدف الشباب.
+invloed hebben [op]|Have influence on|يؤثر في|Het weer heeft invloed op mijn humeur.|الطقس يؤثر على مزاجي.
+zich baseren [op]|Base oneself on|يستند إلى|Ik baseer me op de feiten.|أستند إلى الحقائق.
+leiden [tot]|Lead to|يؤدي إلى|Dit kan leiden tot problemen.|هذا قد يؤدي إلى مشاكل.
+zich beperken [tot]|Limit oneself to|يقتصر على|We moeten ons beperken tot de belangrijkste punten.|علينا أن نقتصر على أهم النقاط.
+behoren [tot]|Belong to|ينتمي إلى|Hij behoort tot de beste spelers.|هو من أفضل اللاعبين.
+bijdragen [tot]|Contribute towards|يساهم نحو|Dit draagt bij tot het succes.|هذا يساهم في النجاح.
+overgaan [tot]|Proceed to|ينتقل إلى / يشرع في|Wij gaan over tot stemming.|ننتقل إلى التصويت.
+zich verzetten [tegen]|Resist / Oppose|يعارض|Zij verzetten zich tegen het plan.|هم يعارضون الخطة.
+opkomen [tegen]|Stand up against|يتصدى لـ|Hij komt op tegen onrecht.|هو يتصدى للظلم.
+waarschuwen [tegen]|Warn against|يحذّر ضد|Experts waarschuwen tegen te veel suiker.|الخبراء يحذرون من السكر الزائد.
+aanlopen [tegen]|Run into / Encounter|يواجه / يصطدم بـ|We lopen aan tegen een probleem.|نواجه مشكلة.
+zich verdedigen [tegen]|Defend oneself against|يدافع عن نفسه ضد|Hij verdedigt zich tegen de beschuldiging.|هو يدافع عن نفسه ضد الاتهام.
+verschillen [van]|Differ from|يختلف عن|Mijn mening verschilt van de jouwe.|رأيي يختلف عن رأيك.
+afwijken [van]|Deviate from|يحيد عن / يختلف عن|Dit wijkt af van het plan.|هذا يحيد عن الخطة.
+uitgaan [van]|Assume / Start from|ينطلق من / يفترض|Wij gaan uit van deze cijfers.|ننطلق من هذه الأرقام.
+beschuldigen [van]|Accuse of|يتهم بـ|Zij beschuldigen hem van diefstal.|هم يتهمونه بالسرقة.
+overtuigen [van]|Convince of|يقنع بـ|Ik overtuig hem van mijn idee.|أقنعه بفكرتي.
+betwijfelen [of]|Doubt whether|يشك فيما إذا|Ik betwijfel of hij komt.|أشك في أنه سيأتي.
+zich afvragen [of]|Wonder whether|يتساءل عما إذا|Ik vraag me af of het waar is.|أتساءل إن كان هذا صحيحًا.
+ervan uitgaan [dat]|Assume that|يفترض أن|Ik ga ervan uit dat alles goed komt.|أفترض أن كل شيء سيكون بخير.
+zich realiseren [dat]|Realize that|يدرك أن|Ik realiseer me dat ik te laat ben.|أدرك أنني متأخر.
+ervoor zorgen [dat]|Make sure that|يضمن أن|We moeten ervoor zorgen dat iedereen op tijd is.|علينا التأكد من أن الجميع في الموعد.
+voorkomen [dat]|Prevent that|يمنع حدوث|We willen voorkomen dat het misgaat.|نريد منع حدوث الخطأ.
+verwachten [dat]|Expect that|يتوقع أن|Ik verwacht dat hij belt.|أتوقع أن يتصل.
+vaststellen [dat]|Establish that|يثبت / يحدد أن|Wij stellen vast dat er een fout is.|نلاحظ أن هناك خطأ.
+concluderen [dat]|Conclude that|يستنتج أن|Ik concludeer dat het werkt.|أستنتج أنه يعمل.
+aangeven [dat]|Indicate that|يشير إلى أن / يوضح أن|Hij geeft aan dat hij hulp nodig heeft.|هو يوضح أنه يحتاج مساعدة.`.split("\n").map(l=>{const[i,en,a,e,ea]=l.split("|");return{i,en,a,e,ea,p:"",pp:"",x:"",pr:1}});
+const S={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let custom=S.get("custom",[]),prog=S.get("prog",{});
+const all=()=>BASE.concat(PREP,custom);
+const DAY=864e5,IV=[0,1,3,7,14,30];
+let tab="study",cur=null,shown=false,quiz=null,q="";
+const $=s=>document.querySelector(s),app=$("#app");
+const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/[\[\]]/g,""));u.lang="nl-NL";u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+function title(v){if(v.pr)return esc(v.i).replace(/\[(.*?)\]/g,"<b>$1</b>");const m=v.i.match(/^(zich )?(af|op|mee|uit)(.*)$/);return m?esc(m[1]||"")+"<b>"+m[2]+"</b>"+esc(m[3]):esc(v.i)}
+const isSep=v=>/^(zich )?(af|op|mee|uit)/.test(v.i);
+function due(){const n=Date.now(),t=new Date().toDateString(),z=S.get("nt",{d:"",n:0});let left=Math.max(0,10-(z.d==t?z.n:0));return all().filter(v=>prog[v.i]?prog[v.i].d<=n:left-->0)}
+function pick(){const d=due();cur=d.length?d.sort((a,b)=>((prog[a.i]||{b:-1}).b)-((prog[b.i]||{b:-1}).b)||Math.random()-.5)[0]:null;shown=false}
+function rate(v,r){if(!prog[v.i]){const t=new Date().toDateString(),z=S.get("nt",{d:"",n:0});S.set("nt",{d:t,n:(z.d==t?z.n:0)+1})}const p=prog[v.i]||{b:0};p.b=r==0?0:Math.min(5,p.b+(r==1?0:1));if(r==2)p.b=Math.min(5,p.b+1);p.d=Date.now()+IV[p.b]*DAY;if(r==0)p.d=Date.now()+6e4*5;prog[v.i]=p;S.set("prog",prog);pick();draw()}
+function detail(v){return`<div class="ar">${esc(v.a)}</div>${v.pr?`<div class="forms">${esc(v.en)}</div><div><span class="tag">فعل + حرف جر</span></div>`:`<div class="forms">${esc(v.i.replace(/ \(.*\)/,""))} – ${esc(v.p)} – ${v.x=="z"?"is":"heeft"} ${esc(v.pp)}</div><div><span class="tag">${v.x=="z"?"zijn":"hebben"}</span>${isSep(v)?'<span class="tag">فعل انفصالي</span>':""}</div>`}<div class="ex">${esc(v.e)} <button class="sp" onclick="say(${esc(JSON.stringify(v.e))})">🔊</button></div><div class="exa">${esc(v.ea)}</div>`}
+function study(){const known=Object.values(prog).filter(p=>p.b>=3).length,tot=all().length;
+let h=`<div class="mut">محفوظ جيدًا: ${known} / ${tot}</div><div class="bar"><i style="width:${known/tot*100}%"></i></div>`;
+if(!cur){return h+`<div class="card">🎉 أنهيت بطاقات اليوم. عد لاحقًا للمراجعة.</div>`}
+h+=`<div class="card" onclick="shown=true;draw()"><div class="nl">${title(cur)} <button class="sp" onclick="event.stopPropagation();say('${esc(cur.i.replace(/ \(.*\)/,"").replace(/'/g,""))}')">🔊</button></div>`;
+h+=shown?detail(cur):`<p class="mut">اضغط لإظهار المعنى</p>`;
+h+=`</div>`;
+if(shown)h+=`<div class="row"><button class="b no" onclick="rate(cur,0)">صعب</button><button class="b mid" onclick="rate(cur,1)">متوسط</button><button class="b ok" onclick="rate(cur,2)">سهل</button></div>`;
+return h+`<p class="mut" style="text-align:center">متبقي اليوم: ${due().length}</p>`}
+function newQuiz(){const a=all();if(a.length<4)return;const qs=[...a].sort(()=>Math.random()-.5).slice(0,10).map(v=>{const o=[v,...a.filter(x=>x!==v).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);return{v,o,done:null}});quiz={qs,n:0,s:0}}
+function qz(){if(!quiz)newQuiz();if(!quiz)return`<div class="card">أضف 4 أفعال على الأقل.</div>`;
+if(quiz.n>=quiz.qs.length){const r=`<div class="card"><div class="nl">${quiz.s} / ${quiz.qs.length}</div><p>انتهى الاختبار</p><button class="b" onclick="quiz=null;draw()">اختبار جديد</button></div>`;return r}
+const x=quiz.qs[quiz.n];
+return`<div class="mut">السؤال ${quiz.n+1} من ${quiz.qs.length}</div><div class="card"><div class="ar" style="font-size:26px">${esc(x.v.a)}</div><p class="mut">ما الفعل الهولندي؟</p>${x.o.map((o,k)=>`<button class="b g opt ${x.done!=null?(o===x.v?"ok":(x.done===k?"no":"")):""}" onclick="ans(${k})">${esc(o.i.replace(/[\[\]]/g,""))}</button>`).join("")}${x.done!=null?`<div class="ex">${esc(x.v.e)}</div><button class="b" onclick="quiz.n++;draw()">التالي</button>`:""}</div>`}
+function ans(k){const x=quiz.qs[quiz.n];if(x.done!=null)return;x.done=k;const ok=x.o[k]===x.v;if(ok)quiz.s++;else{prog[x.v.i]={b:0,d:Date.now()};S.set("prog",prog)}say(x.v.i.replace(/ \(.*\)/,""));draw()}
+function list(){const f=all().filter(v=>(v.i+v.a+v.e).toLowerCase().includes(q.toLowerCase()));
+return`<input id="s" placeholder="بحث…" value="${esc(q)}" oninput="q=this.value;draw(1)">${f.map(v=>`<div class="li" onclick="say('${esc(v.i.replace(/ \(.*\)/,"").replace(/'/g,""))}')"><span>${esc(v.i.replace(/[\[\]]/g,""))}</span><span class="mut">${esc(v.a)}</span></div>`).join("")}
+<details><summary>➕ إضافة فعل</summary>
+<input id="f1" placeholder="Infinitief (afhalen)" dir="ltr"><input id="f2" placeholder="المعنى بالعربية"><input id="f3" placeholder="Verleden tijd (haalde af)" dir="ltr"><input id="f4" placeholder="Voltooid deelwoord (afgehaald)" dir="ltr"><input id="f5" placeholder="hebben أو zijn" dir="ltr"><input id="f6" placeholder="جملة مثال بالهولندية" dir="ltr"><input id="f7" placeholder="ترجمة الجملة">
+<button class="b" onclick="addV()">حفظ</button></details>
+<details><summary>📥 استيراد قائمة</summary><p class="mut">كل سطر: infinitief,المعنى,verleden,deelwoord,h/z,جملة,ترجمة (أو افصل بـ | أو Tab)</p>
+<textarea id="imp" rows="5" dir="ltr"></textarea><input type="file" id="fi" accept=".csv,.txt,.json">
+<button class="b" onclick="imp()">استيراد</button></details>
+<p class="mut">المتاح: ${all().length} فعل</p>`}
+function addV(){const g=i=>$("#f"+i).value.trim();if(!g(1)||!g(2))return alert("اكتب الفعل ومعناه");custom.push({i:g(1),a:g(2),p:g(3),pp:g(4),x:/^z/i.test(g(5))?"z":"h",e:g(6),ea:g(7)});S.set("custom",custom);draw()}
+function parse(t){t=t.trim();if(t[0]=="["){try{return JSON.parse(t).map(o=>({i:o.i||o.inf||o.nl,a:o.a||o.ar||"",p:o.p||"",pp:o.pp||"",x:/^z/i.test(o.x||o.aux)?"z":"h",e:o.e||"",ea:o.ea||""}))}catch(e){return[]}}
+return t.split("\n").map(l=>l.split(/\t|\||,/).map(s=>s.trim())).filter(c=>c[0]&&c[1]).map(c=>({i:c[0],a:c[1],p:c[2]||"",pp:c[3]||"",x:/^z/i.test(c[4]||"")?"z":"h",e:c[5]||"",ea:c[6]||""}))}
+function done(t){const n=parse(t),have=new Set(all().map(v=>v.i));const add=n.filter(v=>v.i&&!have.has(v.i));custom=custom.concat(add);S.set("custom",custom);alert("تمت إضافة "+add.length+" فعل");draw()}
+function imp(){const f=$("#fi").files[0];if(f){const r=new FileReader();r.onload=()=>done(r.result);r.readAsText(f)}else done($("#imp").value)}
+function draw(keep){app.innerHTML=tab=="study"?study():tab=="quiz"?qz():list();if(keep){const s=$("#s");if(s){s.focus();s.setSelectionRange(q.length,q.length)}}}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));draw()});
+pick();draw();
+</script>
+</body>
+</html>
