@@ -47,6 +47,7 @@ details{margin:12px 0}
 <button data-t="study" class="on">بطاقات</button>
 <button data-t="quiz">اختبار</button>
 <button data-t="list">القائمة</button>
+<button data-t="rem">⏰ تذكير</button>
 </nav>
 <script>
 // inf|ar|past|pp|aux|ex_nl|ex_ar
@@ -197,7 +198,7 @@ const DAY=864e5,IV=[0,1,3,7,14,30];
 let tab="study",cur=null,shown=false,quiz=null,q="";
 const $=s=>document.querySelector(s),app=$("#app");
 const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/[\[\]]/g,""));u.lang="nl-NL";u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+function say(t){t=String(t).replace(/[\[\]]/g,"");try{const T=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.TextToSpeech;if(T){T.stop().catch(()=>{});T.speak({text:t,lang:"nl-NL",rate:.9}).catch(()=>alert("لا يوجد صوت هولندي. ثبّت اللغة الهولندية من إعدادات النص إلى كلام"));return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="nl-NL";u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
 function title(v){if(v.pr)return esc(v.i).replace(/\[(.*?)\]/g,"<b>$1</b>");const m=v.i.match(/^(zich )?(af|op|mee|uit)(.*)$/);return m?esc(m[1]||"")+"<b>"+m[2]+"</b>"+esc(m[3]):esc(v.i)}
 const isSep=v=>/^(zich )?(af|op|mee|uit)/.test(v.i);
 function due(){const n=Date.now(),t=new Date().toDateString(),z=S.get("nt",{d:"",n:0});let left=Math.max(0,10-(z.d==t?z.n:0));return all().filter(v=>prog[v.i]?prog[v.i].d<=n:left-->0)}
@@ -232,9 +233,15 @@ function parse(t){t=t.trim();if(t[0]=="["){try{return JSON.parse(t).map(o=>({i:o
 return t.split("\n").map(l=>l.split(/\t|\||,/).map(s=>s.trim())).filter(c=>c[0]&&c[1]).map(c=>({i:c[0],a:c[1],p:c[2]||"",pp:c[3]||"",x:/^z/i.test(c[4]||"")?"z":"h",e:c[5]||"",ea:c[6]||""}))}
 function done(t){const n=parse(t),have=new Set(all().map(v=>v.i));const add=n.filter(v=>v.i&&!have.has(v.i));custom=custom.concat(add);S.set("custom",custom);alert("تمت إضافة "+add.length+" فعل");draw()}
 function imp(){const f=$("#fi").files[0];if(f){const r=new FileReader();r.onload=()=>done(r.result);r.readAsText(f)}else done($("#imp").value)}
-function draw(keep){app.innerHTML=tab=="study"?study():tab=="quiz"?qz():list();if(keep){const s=$("#s");if(s){s.focus();s.setSelectionRange(q.length,q.length)}}}
+function draw(keep){app.innerHTML=tab=="study"?study():tab=="quiz"?qz():tab=="rem"?remUI():list();if(keep){const s=$("#s");if(s){s.focus();s.setSelectionRange(q.length,q.length)}}}
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));draw()});
-pick();draw();
+const RD={on:false,times:["10:00","15:00","20:00"]};
+const LN=()=>window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications;
+function remUI(){const r=S.get("rem",RD);return`<div class="card" style="text-align:right">${LN()?"":'<p class="mut">التذكيرات تعمل داخل تطبيق الأندرويد (APK) فقط.</p>'}<label><input type="checkbox" id="ron" ${r.on?"checked":""} style="width:auto"> تفعيل التذكيرات اليومية</label><p class="mut">أوقات التذكير (حتى 4 مرات يوميًا):</p>${[0,1,2,3].map(i=>`<input type="time" id="rt${i}" value="${r.times[i]||""}">`).join("")}<button class="b" onclick="saveRem()">حفظ</button><p class="mut">يصلك إشعار بكلمة عشوائية، وعند الضغط عليه يفتح التطبيق على الاختبار. تُجدَّد الجداول كلما فتحت التطبيق (7 أيام قادمة).</p></div>`}
+async function saveRem(){const times=[0,1,2,3].map(i=>$("#rt"+i).value).filter(Boolean);S.set("rem",{on:$("#ron").checked,times});await schedule(true);alert("تم الحفظ")}
+async function schedule(ask){const L=LN();if(!L)return;const r=S.get("rem",RD);try{const pd=await L.getPending();if(pd.notifications.length)await L.cancel({notifications:pd.notifications});if(!r.on)return;const p=await L.requestPermissions();if(p.display!=="granted"){if(ask)alert("اسمح بالإشعارات للتطبيق من إعدادات الموبايل");return}const a=all(),ns=[];let id=1;for(let d=0;d<7;d++)for(const t of r.times){const[h,m]=t.split(":").map(Number);const at=new Date();at.setDate(at.getDate()+d);at.setHours(h,m,0,0);if(at<=new Date())continue;const v=a[Math.floor(Math.random()*a.length)];ns.push({id:id++,title:"🇳🇱 وقت المراجعة",body:"ما معنى: "+v.i.replace(/[\[\]]/g,"")+"؟ اضغط لاختبار سريع",schedule:{at,allowWhileIdle:true}})}if(ns.length)await L.schedule({notifications:ns})}catch(e){if(ask)alert("تعذر ضبط التذكير")}}
+function initRem(){const L=LN();if(L){try{L.addListener("localNotificationActionPerformed",()=>{tab="quiz";quiz=null;document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x.dataset.t=="quiz"));draw()})}catch(e){}}schedule()}
+pick();draw();initRem();
 </script>
 </body>
 </html>
