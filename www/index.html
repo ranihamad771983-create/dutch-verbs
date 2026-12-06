@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<!-- © 2026 Rani Hamad. All rights reserved. -->
+<meta name="author" content="Rani Hamad">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#e8590c">
@@ -280,10 +282,10 @@ function ans(k){const x=quiz.qs[quiz.n];if(x.done!=null)return;x.pick=k;x.ok=qm=
 function chk(){const x=quiz.qs[quiz.n];if(x.done!=null)return;x.ans=$("#ti").value;x.ok=norm(x.ans)==norm(x.v.i);fin(x)}
 function fin(x){x.done=1;if(x.ok)quiz.s++;else{prog[x.v.i]={b:0,d:Date.now()};S.set("prog",prog)}say(cl(x.v.i).replace(/ \(.*\)/,""));draw()}
 const L0=list;
-list=function(){return L0()+`<details><summary>ℹ️ حول التطبيق</summary><input id="ow" placeholder="اسم المصمم / المطوّر" value="${esc(S.get("owner",""))}"><button class="b" onclick="S.set('owner',$('#ow').value.trim());foot()">حفظ</button><p class="mut">تصميم وتطوير صاحب التطبيق. جميع الحقوق محفوظة © 2026. لا يجوز نسخ التطبيق أو توزيعه دون إذن.</p></details>`};
-function foot(){const o=S.get("owner","");$("#foot").textContent="© 2026"+(o?" · تصميم وتطوير: "+o:"")+" · جميع الحقوق محفوظة"}
+list=function(){return L0()+`<details><summary>ℹ️ حول التطبيق</summary><input id="ow" placeholder="اسم المصمم / المطوّر" value="${esc(S.get("owner","Rani Hamad"))}"><button class="b" onclick="S.set('owner',$('#ow').value.trim());foot()">حفظ</button><p class="mut">تصميم وتطوير: ${esc(S.get("owner","Rani Hamad"))}. جميع الحقوق محفوظة © 2026. لا يجوز نسخ التطبيق أو توزيعه دون إذن.</p></details>`};
+function foot(){const o=S.get("owner","Rani Hamad");$("#foot").textContent="© 2026"+(o?" · تصميم وتطوير: "+o:"")+" · جميع الحقوق محفوظة"}
 function dress(){const h=document.querySelector("h1");if(h)h.outerHTML=`<header class="top"><div><div class="brand">أفعال هولندية</div><div class="sub">Nederlandse werkwoorden</div></div><div class="flag">🇳🇱</div></header>`;const IC={study:"🗂️",quiz:"🧠",list:"📚",rem:"⏰"};document.querySelectorAll("nav button").forEach(b=>{b.innerHTML=`<span style="font-size:20px;display:block">${IC[b.dataset.t]}</span>`+b.textContent.replace("⏰","").trim()});app.insertAdjacentHTML("afterend",'<div id="foot" class="foot"></div>');foot()}
-let LG=S.get("lang","ar");
+let LG=S.get("lang","en");
 const TX={en:{},tr:{},fa:{}};
 function addLang(c,t){t.trim().split("\n").forEach(l=>{const[k,m,s]=l.split("|");TX[c][k]=[m,s]})}
 addLang("en",`afhangen (van)|to depend on|It depends on the weather.
@@ -424,6 +426,282 @@ verwachten dat||I expect him to call.
 vaststellen dat||We note that there is an error.
 concluderen dat||I conclude that it works.
 aangeven dat||He indicates that he needs help.`);
+addLang("tr",`afhangen (van)|-e bağlı olmak|Hava durumuna bağlı.
+afzetten|bırakmak (araçla)|Beni istasyonda bırakabilir misin?
+zich afvragen|merak etmek|Neden cevap vermediğini merak ediyorum.
+afhalen|teslim almak|Paketi yarın teslim alacağım.
+afmaken|bitirmek|İşimi bitirmem gerekiyor.
+opbellen|telefonla aramak|Seni yarın arayacağım.
+opruimen|toplamak, düzenlemek|Odamı topluyorum.
+meenemen|yanında götürmek|Şemsiyeni yanına al.
+uitleggen|açıklamak|Bunu açıklayabilir misin?
+zijn|olmak|Yorgunum.
+hebben|sahip olmak|Bir bisikletim var.
+gaan|gitmek|Eve gidiyorum.
+komen|gelmek|O yarın geliyor.
+doen|yapmak|Ne yapıyorsun?
+maken|yapmak, hazırlamak|O yemeği hazırlıyor.
+zien|görmek|Seni yarın görürüm.
+kijken|bakmak, izlemek|Bir film izliyoruz.
+weten|bilmek (bilgi)|Bilmiyorum.
+kennen|tanımak|Onu iyi tanıyorum.
+willen|istemek|Su istiyorum.
+kunnen|-ebilmek|Bana yardım edebilir misin?
+moeten|-meli, zorunda olmak|Çalışmam gerekiyor.
+mogen|izinli olmak|İçeri girebilir miyim?
+nemen|almak|Otobüse biniyorum.
+geven|vermek|Bana kitabı ver.
+vinden|bulmak, saymak|Hoşuma gidiyor.
+denken|düşünmek|Seni düşünüyorum.
+spreken|konuşmak|Hollandaca konuşuyor musun?
+schrijven|yazmak|Bir mektup yazıyorum.
+lezen|okumak|O bir kitap okuyor.
+eten|yemek|Pirinç yiyoruz.
+drinken|içmek|Çay içiyorum.
+slapen|uyumak|Bebek uyuyor.
+werken|çalışmak|Her gün çalışıyorum.
+wonen|ikamet etmek|Hollanda’da yaşıyorum.
+leren|öğrenmek / öğretmek|Hollandaca öğreniyorum.
+begrijpen|anlamak|Anlıyorum.
+beginnen|başlamak|Ders şimdi başlıyor.
+blijven|kalmak|Evde kalıyorum.
+wachten op|beklemek|Otobüsü bekliyorum.
+denken aan|düşünmek|Geleceğimi düşünüyorum.
+dromen van|hayal etmek|Kendi evimi hayal ediyorum.
+praten over|hakkında konuşmak|İş hakkında konuşuyoruz.
+praten met|ile konuşmak|Komşumla konuşuyorum.
+luisteren naar|dinlemek|Müzik dinliyorum.
+kijken naar|-e bakmak|Şu fotoğrafa bak!
+zoeken naar|aramak|Anahtarlarımı arıyorum.
+vragen naar|sormak|O fiyatı soruyor.
+houden van|sevmek|Kahveyi severim.
+geloven in|-e inanmak|Sana inanıyorum.
+beginnen met|ile başlamak|Derse başlıyoruz.
+stoppen met|bırakmak|O sigarayı bırakıyor.
+meedoen aan|katılmak|Yarışmaya katılıyor musun?
+deelnemen aan|katılmak (resmî)|Kursa katılıyorlar.
+zich voorbereiden op|-e hazırlanmak|Görüşmeye iyi hazırlanmalısın.
+zich concentreren op|odaklanmak|İşime odaklanıyorum.
+zich interesseren voor|ilgilenmek|Tarihle ilgileniyorum.
+zich zorgen maken over|endişelenmek|O, çocukları için endişeleniyor.
+rekenen op|güvenmek, hesaba katmak|Bana güvenebilirsin.
+vertrouwen op|güvenmek|Ekibime güveniyorum.
+hopen op|ummak|Güzel hava umuyorum.
+reageren op|tepki vermek|O mesajıma cevap vermiyor.
+antwoorden op|cevap vermek|Soruya cevap verebilir misin?
+voldoen aan|karşılamak, uymak|Koşulları karşılamalısın.
+bijdragen aan|katkıda bulunmak|Bu projeye katkıda bulunmak istiyorum.
+meewerken aan|birlikte çalışmak|Herkes plan üzerinde birlikte çalışıyor.
+werken aan|üzerinde çalışmak|Proje üzerinde çalışıyorum.
+twijfelen aan|şüphe etmek|Sözlerinden şüpheleniyorum.
+de voorkeur geven aan|tercih etmek|Çayı tercih ederim.
+zich aanpassen aan|uyum sağlamak|Yeni duruma uyum sağlamalıyız.
+wennen aan|alışmak|Soğuk havaya alışıyorum.
+vasthouden aan|ısrar etmek, bağlı kalmak|O fikrinde ısrar ediyor.
+herinneren aan|hatırlatmak|Bu şarkı bana eski günleri hatırlatıyor.
+zich ergeren aan|sinirlenmek|Bu davranışa sinirleniyorum.
+lachen om|-e gülmek|Şakaya gülüyoruz.
+zich schamen voor|utanmak|Hatamdan utanıyorum.
+bedanken voor|teşekkür etmek|Yardımın için teşekkür ederim.
+zorgen voor|bakmak, ilgilenmek|O, annesine bakıyor.
+kiezen voor|seçmek|Treni seçiyorum.
+waarschuwen voor|uyarmak|O, tehlikeye karşı uyarıyor.
+beschermen tegen|korumak|Mont soğuktan korur.
+bestaan uit|-den oluşmak|Takım beş kişiden oluşuyor.
+blijken uit|anlaşılmak|Bu, rakamlardan anlaşılıyor.
+lijden aan|çekmek (hastalık)|O, uykusuzluk çekiyor.
+herstellen van|iyileşmek|O, ameliyattan iyileşiyor.
+genieten van|keyif almak|Güneşten keyif alıyoruz.
+profiteren van|yararlanmak|İndirimden yararlanıyorsun.
+gebruikmaken van|kullanmak|Uygulamayı kullanıyorum.
+afspreken met|buluşmak, sözleşmek|Yarın iş arkadaşımla buluşuyorum.
+overleggen met|danışmak, görüşmek|Bunu önce birbirimizle görüşmeliyiz.
+samenwerken met|işbirliği yapmak|Belediyeyle işbirliği yapıyoruz.
+vergelijken met|karşılaştırmak|Bunu öncekiyle karşılaştır.
+omgaan met|başa çıkmak|Stresle nasıl başa çıkıyorsun?
+rekening houden met|dikkate almak|Sakinleri dikkate almalısın.
+te maken hebben met|ilgisi olmak|Bunun seninle ilgisi yok.
+instemmen met|kabul etmek|O, öneriyi kabul ediyor.
+in verband staan met|ile bağlantılı olmak|Bu, kazayla bağlantılı.
+zich bemoeien met|karışmak|Karışma.
+beschikken over|sahip olmak|Büyük bir salonumuz var.
+gaan over|ile ilgili olmak|Bu toplantı yeni planlarla ilgili.
+klachten hebben over|şikâyeti olmak|Yemekle ilgili şikâyetleri var.
+zich verbazen over|şaşırmak|Fiyata şaşırıyorum.
+beslissen over|karar vermek|Programa kim karar veriyor?
+discussiëren over|tartışmak|Siyaseti tartışıyoruz.
+zich uitspreken over|görüş bildirmek|O, plan hakkındaki görüşünü belirtiyor.
+onderhandelen over|pazarlık etmek|Fiyat konusunda pazarlık ediyorlar.
+informeren naar|bilgi almak|Çalışma saatlerini soruyorum.
+verwijzen naar|yönlendirmek|Doktor beni bir uzmana yönlendiriyor.
+verlangen naar|özlemek|Yazı özlüyorum.
+terugdenken aan|geriye dönüp hatırlamak|O zamanı sık sık hatırlıyorum.
+zich richten op|yönelmek, hedeflemek|Şirket gençleri hedefliyor.
+invloed hebben op|etkilemek|Hava, ruh halimi etkiliyor.
+zich baseren op|dayanmak|Gerçeklere dayanıyorum.
+leiden tot|yol açmak|Bu, sorunlara yol açabilir.
+zich beperken tot|ile sınırlı kalmak|En önemli noktalarla sınırlı kalmalıyız.
+behoren tot|-e ait olmak|O, en iyi oyunculardan biri.
+bijdragen tot|katkıda bulunmak|Bu, başarıya katkıda bulunuyor.
+overgaan tot|geçmek|Oylamaya geçiyoruz.
+zich verzetten tegen|karşı çıkmak|Plana karşı çıkıyorlar.
+opkomen tegen|karşı durmak|O, haksızlığa karşı duruyor.
+waarschuwen tegen|karşı uyarmak|Uzmanlar aşırı şekere karşı uyarıyor.
+aanlopen tegen|karşılaşmak|Bir sorunla karşılaşıyoruz.
+zich verdedigen tegen|savunmak|O, suçlamaya karşı kendini savunuyor.
+verschillen van|-den farklı olmak|Benim fikrim seninkinden farklı.
+afwijken van|sapmak|Bu, plandan sapıyor.
+uitgaan van|-den yola çıkmak|Bu rakamlardan yola çıkıyoruz.
+beschuldigen van|suçlamak|Onu hırsızlıkla suçluyorlar.
+overtuigen van|ikna etmek|Onu fikrime ikna ediyorum.
+betwijfelen of|şüphe etmek (acaba)|Geleceğinden şüpheliyim.
+zich afvragen of|acaba diye merak etmek|Bunun doğru olup olmadığını merak ediyorum.
+ervan uitgaan dat|varsaymak|Her şeyin yoluna gireceğini varsayıyorum.
+zich realiseren dat|fark etmek|Geç kaldığımı fark ediyorum.
+ervoor zorgen dat|sağlamak|Herkesin zamanında orada olmasını sağlamalıyız.
+voorkomen dat|önlemek|İşlerin ters gitmesini önlemek istiyoruz.
+verwachten dat|beklemek|Onun aramasını bekliyorum.
+vaststellen dat|tespit etmek|Bir hata olduğunu tespit ediyoruz.
+concluderen dat|sonuca varmak|Çalıştığı sonucuna varıyorum.
+aangeven dat|belirtmek|Yardıma ihtiyacı olduğunu belirtiyor.`);
+addLang("fa",`afhangen (van)|بستگی داشتن به|این به آب‌وهوا بستگی دارد.
+afzetten|پیاده کردن، رساندن|می‌توانی مرا سر ایستگاه پیاده کنی؟
+zich afvragen|از خود پرسیدن، تعجب کردن|نمی‌دانم چرا او جواب نمی‌دهد.
+afhalen|تحویل گرفتن|بسته را فردا تحویل می‌گیرم.
+afmaken|تمام کردن|باید کارم را تمام کنم.
+opbellen|تلفن زدن|فردا به تو زنگ می‌زنم.
+opruimen|مرتب کردن|دارم اتاقم را مرتب می‌کنم.
+meenemen|با خود بردن|چترت را با خودت ببر.
+uitleggen|توضیح دادن|می‌توانی آن را توضیح بدهی؟
+zijn|بودن|من خسته‌ام.
+hebben|داشتن|من یک دوچرخه دارم.
+gaan|رفتن|دارم به خانه می‌روم.
+komen|آمدن|او فردا می‌آید.
+doen|انجام دادن|چه می‌کنی؟
+maken|ساختن، درست کردن|او غذا درست می‌کند.
+zien|دیدن|فردا تو را می‌بینم.
+kijken|نگاه کردن، تماشا کردن|ما فیلم تماشا می‌کنیم.
+weten|دانستن (اطلاعات)|نمی‌دانم.
+kennen|شناختن|او را خوب می‌شناسم.
+willen|خواستن|آب می‌خواهم.
+kunnen|توانستن|می‌توانی به من کمک کنی؟
+moeten|باید، مجبور بودن|باید کار کنم.
+mogen|اجازه داشتن|اجازه هست وارد شوم؟
+nemen|گرفتن|سوار اتوبوس می‌شوم.
+geven|دادن|کتاب را به من بده.
+vinden|یافتن، به نظر آمدن|خوشم می‌آید.
+denken|فکر کردن|به تو فکر می‌کنم.
+spreken|صحبت کردن|هلندی صحبت می‌کنی؟
+schrijven|نوشتن|دارم نامه می‌نویسم.
+lezen|خواندن|او کتاب می‌خواند.
+eten|خوردن|ما برنج می‌خوریم.
+drinken|نوشیدن|چای می‌نوشم.
+slapen|خوابیدن|بچه خوابیده است.
+werken|کار کردن|هر روز کار می‌کنم.
+wonen|ساکن بودن|من در هلند زندگی می‌کنم.
+leren|یاد گرفتن / یاد دادن|دارم هلندی یاد می‌گیرم.
+begrijpen|فهمیدن|می‌فهمم.
+beginnen|شروع کردن|درس همین حالا شروع می‌شود.
+blijven|ماندن|در خانه می‌مانم.
+wachten op|منتظر بودن|منتظر اتوبوس هستم.
+denken aan|فکر کردن به|به آینده‌ام فکر می‌کنم.
+dromen van|رؤیا داشتن دربارهٔ|رؤیای داشتن خانهٔ خودم را دارم.
+praten over|صحبت کردن دربارهٔ|دربارهٔ کار صحبت می‌کنیم.
+praten met|صحبت کردن با|با همسایه‌ام صحبت می‌کنم.
+luisteren naar|گوش دادن به|به موسیقی گوش می‌دهم.
+kijken naar|نگاه کردن به|به آن عکس نگاه کن!
+zoeken naar|جست‌وجو کردن|دنبال کلیدهایم می‌گردم.
+vragen naar|پرسیدن دربارهٔ|او قیمت را می‌پرسد.
+houden van|دوست داشتن|قهوه را دوست دارم.
+geloven in|باور داشتن به|به تو باور دارم.
+beginnen met|شروع کردن با|با درس شروع می‌کنیم.
+stoppen met|ترک کردن|او سیگار را ترک می‌کند.
+meedoen aan|شرکت کردن در|در مسابقه شرکت می‌کنی؟
+deelnemen aan|شرکت کردن در (رسمی)|آن‌ها در دوره شرکت می‌کنند.
+zich voorbereiden op|آماده شدن برای|باید برای گفتگو خوب آماده شوی.
+zich concentreren op|تمرکز کردن روی|روی کارم تمرکز می‌کنم.
+zich interesseren voor|علاقه‌مند بودن به|به تاریخ علاقه دارم.
+zich zorgen maken over|نگران بودن دربارهٔ|او نگران فرزندانش است.
+rekenen op|حساب کردن روی|می‌توانی روی من حساب کنی.
+vertrouwen op|اعتماد کردن به|به تیمم اعتماد دارم.
+hopen op|امید داشتن به|امیدوارم هوا خوب باشد.
+reageren op|واکنش نشان دادن به|او به پیام من جواب نمی‌دهد.
+antwoorden op|پاسخ دادن به|می‌توانی به سؤال پاسخ بدهی؟
+voldoen aan|برآورده کردن|باید شرایط را برآورده کنی.
+bijdragen aan|کمک کردن به|می‌خواهم در این پروژه سهیم باشم.
+meewerken aan|همکاری کردن در|همه در این طرح همکاری می‌کنند.
+werken aan|کار کردن روی|روی پروژه کار می‌کنم.
+twijfelen aan|شک داشتن به|به حرف‌های او شک دارم.
+de voorkeur geven aan|ترجیح دادن|چای را ترجیح می‌دهم.
+zich aanpassen aan|سازگار شدن با|باید با وضعیت جدید سازگار شویم.
+wennen aan|عادت کردن به|دارم به هوای سرد عادت می‌کنم.
+vasthouden aan|پافشاری کردن بر|او بر نظرش پافشاری می‌کند.
+herinneren aan|یادآوری کردن|این آهنگ گذشته را به من یادآوری می‌کند.
+zich ergeren aan|آزرده شدن از|از این رفتار آزرده می‌شوم.
+lachen om|خندیدن به|به شوخی می‌خندیم.
+zich schamen voor|خجالت کشیدن از|از اشتباهم خجالت می‌کشم.
+bedanken voor|تشکر کردن برای|از تو بابت کمک تشکر می‌کنم.
+zorgen voor|مراقبت کردن از|او از مادرش مراقبت می‌کند.
+kiezen voor|انتخاب کردن|قطار را انتخاب می‌کنم.
+waarschuwen voor|هشدار دادن دربارهٔ|او دربارهٔ خطر هشدار می‌دهد.
+beschermen tegen|محافظت کردن در برابر|این کت از سرما محافظت می‌کند.
+bestaan uit|تشکیل شدن از|تیم از پنج نفر تشکیل شده است.
+blijken uit|معلوم شدن از|این از آمارها معلوم است.
+lijden aan|رنج بردن از|او از بی‌خوابی رنج می‌برد.
+herstellen van|بهبود یافتن از|او از عمل جراحی بهبود می‌یابد.
+genieten van|لذت بردن از|از آفتاب لذت می‌بریم.
+profiteren van|بهره بردن از|از تخفیف بهره می‌بری.
+gebruikmaken van|استفاده کردن از|از برنامه استفاده می‌کنم.
+afspreken met|قرار گذاشتن با|فردا با همکارم قرار دارم.
+overleggen met|مشورت کردن با|اول باید با هم مشورت کنیم.
+samenwerken met|همکاری کردن با|با شهرداری همکاری می‌کنیم.
+vergelijken met|مقایسه کردن با|این را با قبلی مقایسه کن.
+omgaan met|کنار آمدن با|چطور با استرس کنار می‌آیی؟
+rekening houden met|در نظر گرفتن|باید ساکنان را در نظر بگیری.
+te maken hebben met|ارتباط داشتن با|این به تو ربطی ندارد.
+instemmen met|موافقت کردن با|او با پیشنهاد موافق است.
+in verband staan met|مرتبط بودن با|این با آن حادثه مرتبط است.
+zich bemoeien met|دخالت کردن در|دخالت نکن.
+beschikken over|در اختیار داشتن|ما یک سالن بزرگ در اختیار داریم.
+gaan over|دربارهٔ چیزی بودن|این جلسه دربارهٔ طرح‌های جدید است.
+klachten hebben over|شکایت داشتن از|آن‌ها از غذا شکایت دارند.
+zich verbazen over|تعجب کردن از|از قیمت تعجب می‌کنم.
+beslissen over|تصمیم گرفتن دربارهٔ|چه کسی دربارهٔ برنامه تصمیم می‌گیرد؟
+discussiëren over|بحث کردن دربارهٔ|ما دربارهٔ سیاست بحث می‌کنیم.
+zich uitspreken over|نظر دادن دربارهٔ|او دربارهٔ طرح نظر می‌دهد.
+onderhandelen over|مذاکره کردن دربارهٔ|آن‌ها دربارهٔ قیمت چانه می‌زنند.
+informeren naar|پرس‌وجو کردن دربارهٔ|دربارهٔ ساعت کاری پرس‌وجو می‌کنم.
+verwijzen naar|ارجاع دادن به|دکتر مرا به یک متخصص ارجاع می‌دهد.
+verlangen naar|اشتیاق داشتن به|مشتاق تابستان هستم.
+terugdenken aan|به گذشته فکر کردن|اغلب به آن زمان فکر می‌کنم.
+zich richten op|هدف گرفتن|شرکت جوانان را هدف گرفته است.
+invloed hebben op|تأثیر گذاشتن بر|هوا بر حال من تأثیر می‌گذارد.
+zich baseren op|تکیه کردن بر|به واقعیت‌ها تکیه می‌کنم.
+leiden tot|منجر شدن به|این می‌تواند به مشکل منجر شود.
+zich beperken tot|محدود کردن خود به|باید به مهم‌ترین نکته‌ها بسنده کنیم.
+behoren tot|تعلق داشتن به|او از بهترین بازیکنان است.
+bijdragen tot|سهم داشتن در|این در موفقیت سهم دارد.
+overgaan tot|گذر کردن به|به رأی‌گیری می‌رویم.
+zich verzetten tegen|مخالفت کردن با|آن‌ها با طرح مخالفت می‌کنند.
+opkomen tegen|ایستادگی کردن در برابر|او در برابر بی‌عدالتی ایستادگی می‌کند.
+waarschuwen tegen|هشدار دادن علیه|کارشناسان نسبت به قند زیاد هشدار می‌دهند.
+aanlopen tegen|روبه‌رو شدن با|با یک مشکل روبه‌رو می‌شویم.
+zich verdedigen tegen|دفاع کردن در برابر|او در برابر اتهام از خود دفاع می‌کند.
+verschillen van|متفاوت بودن از|نظر من با نظر تو فرق دارد.
+afwijken van|انحراف داشتن از|این از طرح منحرف می‌شود.
+uitgaan van|شروع کردن از، فرض گرفتن|ما از این اعداد شروع می‌کنیم.
+beschuldigen van|متهم کردن به|او را به دزدی متهم می‌کنند.
+overtuigen van|متقاعد کردن به|او را به ایدهٔ خودم متقاعد می‌کنم.
+betwijfelen of|شک داشتن که|شک دارم که او بیاید.
+zich afvragen of|از خود پرسیدن که آیا|نمی‌دانم آیا درست است.
+ervan uitgaan dat|فرض کردن که|فرض می‌کنم همه‌چیز درست می‌شود.
+zich realiseren dat|متوجه شدن که|متوجه می‌شوم که دیر کرده‌ام.
+ervoor zorgen dat|اطمینان دادن که|باید مطمئن شویم همه سر وقت هستند.
+voorkomen dat|جلوگیری کردن از اینکه|می‌خواهیم جلوی خراب شدن کار را بگیریم.
+verwachten dat|انتظار داشتن که|انتظار دارم او زنگ بزند.
+vaststellen dat|تشخیص دادن که|تشخیص می‌دهیم که خطایی وجود دارد.
+concluderen dat|نتیجه گرفتن که|نتیجه می‌گیرم که کار می‌کند.
+aangeven dat|اعلام کردن که|او اعلام می‌کند که به کمک نیاز دارد.`);
 function applyLang(){for(const v of BASE.concat(PREP,custom)){if(v.a0===undefined){v.a0=v.a;v.ea0=v.ea;v.en0=v.en}const k=cl(v.i),E=TX.en[k]||[],X=(TX[LG]||{})[k]||[];if(LG=="ar"){v.a=v.a0;v.ea=v.ea0;v.en=v.en0}else{v.a=X[0]||E[0]||v.en0||v.a0;v.ea=X[1]||E[1]||v.ea0;v.en=""}}}
 const UI=[
 ["=بطاقات","Cards","Kartlar","کارت‌ها"],["=اختبار","Quiz","Test","آزمون"],["=القائمة","List","Liste","فهرست"],["=تذكير","Reminders","Hatırlatıcı","یادآور"],
@@ -465,13 +743,13 @@ const UI=[
 ["تصميم وتطوير: ","Designed & developed by: ","Tasarım ve geliştirme: ","طراحی و توسعه: "],
 ["جميع الحقوق محفوظة","All rights reserved","Tüm hakları saklıdır","کلیه حقوق محفوظ است"],
 ["وقت المراجعة","Time to review","Tekrar zamanı","وقت مرور"]];
-const PAT=[[/^السؤال (\d+) من (\d+)$/,"Question $1 of $2","Soru $1 / $2","سؤال $1 از $2"],[/^المتاح: (\d+) فعل$/,"Available: $1 verbs","Mevcut: $1 fiil","موجود: $1 فعل"],[/^تمت إضافة (\d+) فعل$/,"$1 verbs added","$1 fiil eklendi","$1 فعل اضافه شد"],[/^ما معنى: (.*)؟ اضغط لاختبار سريع$/,"What does “$1” mean? Tap for a quick quiz","“$1” ne demek? Hızlı test için dokun","«$1» یعنی چه؟ برای آزمون سریع بزنید"]];
+const PAT=[[/^تصميم وتطوير: (.*?)\. جميع الحقوق محفوظة © 2026\. لا يجوز نسخ التطبيق أو توزيعه دون إذن\.$/,"Designed and developed by $1. All rights reserved © 2026. Copying or distributing the app without permission is not allowed.","Tasarım ve geliştirme: $1. Tüm hakları saklıdır © 2026. İzinsiz kopyalanamaz veya dağıtılamaz.","طراحی و توسعه: $1. کلیه حقوق محفوظ است © 2026. کپی یا توزیع بدون اجازه مجاز نیست."],[/^السؤال (\d+) من (\d+)$/,"Question $1 of $2","Soru $1 / $2","سؤال $1 از $2"],[/^المتاح: (\d+) فعل$/,"Available: $1 verbs","Mevcut: $1 fiil","موجود: $1 فعل"],[/^تمت إضافة (\d+) فعل$/,"$1 verbs added","$1 fiil eklendi","$1 فعل اضافه شد"],[/^ما معنى: (.*)؟ اضغط لاختبار سريع$/,"What does “$1” mean? Tap for a quick quiz","“$1” ne demek? Hızlı test için dokun","«$1» یعنی چه؟ برای آزمون سریع بزنید"]];
 const SUBS=UI.filter(r=>!"=^".includes(r[0][0])).sort((a,b)=>b[0].length-a[0].length);
 function tr(s){if(LG=="ar")return s;const i={en:1,tr:2,fa:3}[LG],t=s.trim();for(const p of PAT){const m=t.match(p[0]);if(m)return p[i].replace(/\$(\d)/g,(_,n)=>m[n])}for(const r of UI){if(r[0][0]=="="&&t==r[0].slice(1))return r[i];if(r[0][0]=="^"&&t.startsWith(r[0].slice(1)))return r[i]}for(const r of SUBS)s=s.split(r[0]).join(r[i]);return s}
 function xlate(root){if(LG=="ar")return;try{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];let n;while(n=w.nextNode())ns.push(n);ns.forEach(n=>{if(/[\u0600-\u06FF]/.test(n.nodeValue))n.nodeValue=tr(n.nodeValue)});root.querySelectorAll("[placeholder]").forEach(e=>{e.placeholder=tr(e.placeholder)})}catch(e){}}
 const dr0=draw;draw=function(k){dr0(k);xlate(app)};
 const A0=window.alert.bind(window);window.alert=m=>A0(tr(String(m)));
-foot=function(){const o=S.get("owner","");$("#foot").textContent=tr("© 2026"+(o?" · تصميم وتطوير: "+o:"")+" · جميع الحقوق محفوظة")};
+foot=function(){const o=S.get("owner","Rani Hamad");$("#foot").textContent=tr("© 2026"+(o?" · تصميم وتطوير: "+o:"")+" · جميع الحقوق محفوظة")};
 function chrome(){const NA={study:"بطاقات",quiz:"اختبار",list:"القائمة",rem:"تذكير"},IC={study:"🗂️",quiz:"🧠",list:"📚",rem:"⏰"};document.querySelectorAll("nav button").forEach(b=>{b.innerHTML=`<span style="font-size:20px;display:block">${IC[b.dataset.t]}</span>`+tr(NA[b.dataset.t])});const br=document.querySelector(".brand");if(br)br.textContent=tr("أفعال هولندية");const h=document.querySelector(".top");if(h&&!h.querySelector(".lg"))h.insertAdjacentHTML("beforeend",'<button class="lg" onclick="pickLang()">🌐</button>');document.documentElement.setAttribute("dir",LG=="ar"||LG=="fa"?"rtl":"ltr");document.documentElement.setAttribute("lang",LG);document.title=tr("أفعال هولندية");if($("#foot"))foot()}
 function pickLang(){const o=document.createElement("div");o.id="lgo";o.innerHTML=`<div class="lgc"><h2>🌐 Language · اللغة · Dil · زبان</h2>${[["ar","العربية"],["en","English"],["tr","Türkçe"],["fa","فارسی"]].map(([c,n])=>`<button class="b" onclick="setLang('${c}')">${n}</button>`).join("")}</div>`;document.body.appendChild(o)}
 function setLang(c){const o=$("#lgo");if(o)o.remove();LG=c;S.set("lang",c);applyLang();quiz=null;chrome();draw();schedule()}
