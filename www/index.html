@@ -73,6 +73,9 @@ nav button{font-size:12px;padding:8px 2px 10px}
 </nav>
 <script>
 // inf|ar|past|pp|aux|ex_nl|ex_ar
+const LOCKED=false; // true = share mode: no adding/importing verbs, owner name fixed
+const OWN=()=>LOCKED?"Rani Hamad":S.get("owner","Rani Hamad");
+const lock=h=>LOCKED?h.replace(/<details><summary>➕[\s\S]*?<\/details>\s*/,"").replace(/<details><summary>📥[\s\S]*?<\/details>\s*/,"").replace(/<input id="ow"[^>]*>/,"").replace(/<button class="b" onclick="S\.set\('owner'[^>]*>[^<]*<\/button>/,""):h;
 const BASE=`afhangen (van)|يعتمد على|hing af|afgehangen|h|Het hangt af van het weer.|يعتمد ذلك على الطقس.
 afzetten|يُوصِل / يُنزِل|zette af|afgezet|h|Kun je me bij het station afzetten?|هل يمكنك إيصالي إلى المحطة؟
 zich afvragen|يتساءل|vroeg zich af|zich afgevraagd|h|Ik vraag me af waarom hij niet reageert.|أتساءل لماذا لا يرد.
@@ -282,8 +285,8 @@ function ans(k){const x=quiz.qs[quiz.n];if(x.done!=null)return;x.pick=k;x.ok=qm=
 function chk(){const x=quiz.qs[quiz.n];if(x.done!=null)return;x.ans=$("#ti").value;x.ok=norm(x.ans)==norm(x.v.i);fin(x)}
 function fin(x){x.done=1;if(x.ok)quiz.s++;else{prog[x.v.i]={b:0,d:Date.now()};S.set("prog",prog)}say(cl(x.v.i).replace(/ \(.*\)/,""));draw()}
 const L0=list;
-list=function(){return L0()+`<details><summary>ℹ️ حول التطبيق</summary><input id="ow" placeholder="اسم المصمم / المطوّر" value="${esc(S.get("owner","Rani Hamad"))}"><button class="b" onclick="S.set('owner',$('#ow').value.trim());foot()">حفظ</button><p class="mut">تصميم وتطوير: ${esc(S.get("owner","Rani Hamad"))}. جميع الحقوق محفوظة © 2026. لا يجوز نسخ التطبيق أو توزيعه دون إذن.</p></details>`};
-function foot(){const o=S.get("owner","Rani Hamad");$("#foot").textContent="© 2026"+(o?" · تصميم وتطوير: "+o:"")+" · جميع الحقوق محفوظة"}
+list=function(){return lock(L0()+`<details><summary>ℹ️ حول التطبيق</summary><input id="ow" placeholder="اسم المصمم / المطوّر" value="${esc(OWN())}"><button class="b" onclick="S.set('owner',$('#ow').value.trim());foot()">حفظ</button><p class="mut">تصميم وتطوير: ${esc(OWN())}. جميع الحقوق محفوظة © 2026. لا يجوز نسخ التطبيق أو توزيعه دون إذن.</p></details>`)};
+function foot(){const o=OWN();$("#foot").textContent="© 2026"+(o?" · تصميم وتطوير: "+o:"")+" · جميع الحقوق محفوظة"}
 function dress(){const h=document.querySelector("h1");if(h)h.outerHTML=`<header class="top"><div><div class="brand">أفعال هولندية</div><div class="sub">Nederlandse werkwoorden</div></div><div class="flag">🇳🇱</div></header>`;const IC={study:"🗂️",quiz:"🧠",list:"📚",rem:"⏰"};document.querySelectorAll("nav button").forEach(b=>{b.innerHTML=`<span style="font-size:20px;display:block">${IC[b.dataset.t]}</span>`+b.textContent.replace("⏰","").trim()});app.insertAdjacentHTML("afterend",'<div id="foot" class="foot"></div>');foot()}
 let LG=S.get("lang","en");
 const TX={en:{},tr:{},fa:{}};
@@ -749,7 +752,7 @@ function tr(s){if(LG=="ar")return s;const i={en:1,tr:2,fa:3}[LG],t=s.trim();for(
 function xlate(root){if(LG=="ar")return;try{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];let n;while(n=w.nextNode())ns.push(n);ns.forEach(n=>{if(/[\u0600-\u06FF]/.test(n.nodeValue))n.nodeValue=tr(n.nodeValue)});root.querySelectorAll("[placeholder]").forEach(e=>{e.placeholder=tr(e.placeholder)})}catch(e){}}
 const dr0=draw;draw=function(k){dr0(k);xlate(app)};
 const A0=window.alert.bind(window);window.alert=m=>A0(tr(String(m)));
-foot=function(){const o=S.get("owner","Rani Hamad");$("#foot").textContent=tr("© 2026"+(o?" · تصميم وتطوير: "+o:"")+" · جميع الحقوق محفوظة")};
+foot=function(){const o=OWN();$("#foot").textContent=tr("© 2026"+(o?" · تصميم وتطوير: "+o:"")+" · جميع الحقوق محفوظة")+" · v2.3"};
 function chrome(){const NA={study:"بطاقات",quiz:"اختبار",list:"القائمة",rem:"تذكير"},IC={study:"🗂️",quiz:"🧠",list:"📚",rem:"⏰"};document.querySelectorAll("nav button").forEach(b=>{b.innerHTML=`<span style="font-size:20px;display:block">${IC[b.dataset.t]}</span>`+tr(NA[b.dataset.t])});const br=document.querySelector(".brand");if(br)br.textContent=tr("أفعال هولندية");const h=document.querySelector(".top");if(h&&!h.querySelector(".lg"))h.insertAdjacentHTML("beforeend",'<button class="lg" onclick="pickLang()">🌐</button>');document.documentElement.setAttribute("dir",LG=="ar"||LG=="fa"?"rtl":"ltr");document.documentElement.setAttribute("lang",LG);document.title=tr("أفعال هولندية");if($("#foot"))foot()}
 function pickLang(){const o=document.createElement("div");o.id="lgo";o.innerHTML=`<div class="lgc"><h2>🌐 Language · اللغة · Dil · زبان</h2>${[["ar","العربية"],["en","English"],["tr","Türkçe"],["fa","فارسی"]].map(([c,n])=>`<button class="b" onclick="setLang('${c}')">${n}</button>`).join("")}</div>`;document.body.appendChild(o)}
 function setLang(c){const o=$("#lgo");if(o)o.remove();LG=c;S.set("lang",c);applyLang();quiz=null;chrome();draw();schedule()}
