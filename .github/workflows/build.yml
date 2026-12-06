@@ -20,8 +20,15 @@ jobs:
       - run: sed -i -E 's#(<string name="(app_name|title_activity_main)">)[^<]*(</string>)#\1Dutch Verbs\3#' android/app/src/main/res/values/strings.xml
       - run: sed -i 's#<application#<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <application#' android/app/src/main/AndroidManifest.xml
       - run: npx cap sync android
-      - run: chmod +x android/gradlew && cd android && ./gradlew assembleDebug
+      - run: chmod +x android/gradlew && cd android && ./gradlew assembleDebug && cp app/build/outputs/apk/debug/app-debug.apk ../open.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: dutch-verbs-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: dutch-verbs-OPEN
+          path: open.apk
+      - run: sed -i 's/const LOCKED=false;/const LOCKED=true;/' www/index.html && grep -q "const LOCKED=true;" www/index.html
+      - run: npx cap sync android
+      - run: cd android && ./gradlew assembleDebug && cp app/build/outputs/apk/debug/app-debug.apk ../locked.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dutch-verbs-LOCKED
+          path: locked.apk
