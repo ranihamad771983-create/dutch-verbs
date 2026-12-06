@@ -60,7 +60,7 @@ nav button{font-size:12px;padding:8px 2px 10px}
 .top .sub{text-align:start}.top .lg{background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:50%;width:42px;height:42px;font-size:20px;margin-inline-start:12px;flex:none}
 #lgo{position:fixed;inset:0;background:rgba(10,20,30,.72);display:flex;align-items:center;justify-content:center;z-index:99}
 .lgc{background:var(--card);padding:24px;border-radius:22px;width:min(88%,340px);text-align:center}.lgc h2{font-size:17px;margin:0 0 10px}.lgc button{display:block;width:100%;margin:8px 0}
-</style>
+.top .flag{display:none}#abo{position:fixed;inset:0;background:rgba(10,20,30,.72);display:flex;align-items:center;justify-content:center;z-index:98;padding:14px}.abc{position:relative;background:var(--card);border-radius:26px;width:min(94%,380px);max-height:92vh;overflow:auto;padding:30px 22px 22px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35)}.abc .x{position:absolute;top:12px;inset-inline-end:14px;border:0;background:none;color:var(--mut);font-size:20px}.abc .ico{font-size:46px}.abc h2{margin:6px 0 2px;font-size:22px}.abc .tg{color:var(--mut);font-size:14px}.abc .ver{display:inline-block;margin-top:8px;font-size:12px;border:1px solid var(--bd);border-radius:20px;padding:2px 12px;color:var(--mut)}.abc .ln{height:1px;background:linear-gradient(90deg,transparent,var(--bd),transparent);margin:18px 0}.abc .ded{font-style:italic;font-size:17px;line-height:1.7;margin:0}.abc .by{font-weight:700;margin-bottom:6px}.abc .pl{color:var(--ac);font-weight:700;letter-spacing:.5px}.abc .cp{color:var(--mut);font-size:12px;margin:6px 0 16px}.abc .b{display:block;width:100%;margin:8px 0}</style>
 </head>
 <body>
 <h1>🇳🇱 أفعال هولندية</h1>
@@ -285,11 +285,11 @@ function ans(k){const x=quiz.qs[quiz.n];if(x.done!=null)return;x.pick=k;x.ok=qm=
 function chk(){const x=quiz.qs[quiz.n];if(x.done!=null)return;x.ans=$("#ti").value;x.ok=norm(x.ans)==norm(x.v.i);fin(x)}
 function fin(x){x.done=1;if(x.ok)quiz.s++;else{prog[x.v.i]={b:0,d:Date.now()};S.set("prog",prog)}say(cl(x.v.i).replace(/ \(.*\)/,""));draw()}
 const L0=list;
-list=function(){return lock(L0()+`<details><summary>ℹ️ حول التطبيق</summary><input id="ow" placeholder="اسم المصمم / المطوّر" value="${esc(OWN())}"><button class="b" onclick="S.set('owner',$('#ow').value.trim());foot()">حفظ</button><p class="mut">تصميم وتطوير: ${esc(OWN())}. جميع الحقوق محفوظة © 2026. لا يجوز نسخ التطبيق أو توزيعه دون إذن.</p></details>`)};
+list=function(){return lock(L0())};
 function foot(){const o=OWN();$("#foot").textContent="© 2026"+(o?" · تصميم وتطوير: "+o:"")+" · جميع الحقوق محفوظة"}
 function dress(){const h=document.querySelector("h1");if(h)h.outerHTML=`<header class="top"><div><div class="brand">أفعال هولندية</div><div class="sub">Nederlandse werkwoorden</div></div><div class="flag">🇳🇱</div></header>`;const IC={study:"🗂️",quiz:"🧠",list:"📚",rem:"⏰"};document.querySelectorAll("nav button").forEach(b=>{b.innerHTML=`<span style="font-size:20px;display:block">${IC[b.dataset.t]}</span>`+b.textContent.replace("⏰","").trim()});app.insertAdjacentHTML("afterend",'<div id="foot" class="foot"></div>');foot()}
 let LG=S.get("lang","en");
-const TX={en:{},tr:{},fa:{}};
+const TX={en:{},tr:{},fa:{},uk:{}};
 function addLang(c,t){t.trim().split("\n").forEach(l=>{const[k,m,s]=l.split("|");TX[c][k]=[m,s]})}
 addLang("en",`afhangen (van)|to depend on|It depends on the weather.
 afzetten|to drop off|Can you drop me off at the station?
@@ -705,6 +705,144 @@ verwachten dat|انتظار داشتن که|انتظار دارم او زنگ ب
 vaststellen dat|تشخیص دادن که|تشخیص می‌دهیم که خطایی وجود دارد.
 concluderen dat|نتیجه گرفتن که|نتیجه می‌گیرم که کار می‌کند.
 aangeven dat|اعلام کردن که|او اعلام می‌کند که به کمک نیاز دارد.`);
+addLang("uk",`afhangen (van)|залежати від|Це залежить від погоди.
+afzetten|висадити, підвезти|Ти можеш підвезти мене до вокзалу?
+zich afvragen|цікавитися, дивуватися|Цікаво, чому він не відповідає.
+afhalen|забрати|Я заберу посилку завтра.
+afmaken|закінчити|Мені потрібно закінчити роботу.
+opbellen|телефонувати|Я зателефоную тобі завтра.
+opruimen|прибирати|Я прибираю свою кімнату.
+meenemen|взяти з собою|Візьми з собою парасольку.
+uitleggen|пояснювати|Ти можеш це пояснити?
+zijn|бути|Я втомився.
+hebben|мати|У мене є велосипед.
+gaan|йти, їхати|Я йду додому.
+komen|приходити|Він приходить завтра.
+doen|робити|Що ти робиш?
+maken|робити, готувати|Вона готує їжу.
+zien|бачити|Побачимося завтра.
+kijken|дивитися|Ми дивимося фільм.
+weten|знати (факт)|Я не знаю.
+kennen|знати (людину)|Я добре його знаю.
+willen|хотіти|Я хочу води.
+kunnen|могти, вміти|Ти можеш мені допомогти?
+moeten|мусити, потрібно|Мені потрібно працювати.
+mogen|мати дозвіл|Можна мені зайти?
+nemen|брати|Я їду автобусом.
+geven|давати|Дай мені книжку.
+vinden|знаходити, вважати|Мені це подобається.
+denken|думати|Я думаю про тебе.
+spreken|говорити|Ти говориш голландською?
+schrijven|писати|Я пишу листа.
+lezen|читати|Вона читає книжку.
+eten|їсти|Ми їмо рис.
+drinken|пити|Я п’ю чай.
+slapen|спати|Дитина спить.
+werken|працювати|Я працюю щодня.
+wonen|жити, мешкати|Я живу в Нідерландах.
+leren|вчитися / вчити|Я вчу голландську.
+begrijpen|розуміти|Я розумію.
+beginnen|починати|Урок починається зараз.
+blijven|залишатися|Я залишаюся вдома.
+wachten op|чекати на|Я чекаю на автобус.
+denken aan|думати про|Я думаю про своє майбутнє.
+dromen van|мріяти про|Я мрію про власний дім.
+praten over|говорити про|Ми говоримо про роботу.
+praten met|розмовляти з|Я розмовляю із сусідом.
+luisteren naar|слухати|Я слухаю музику.
+kijken naar|дивитися на|Подивись на те фото!
+zoeken naar|шукати|Я шукаю свої ключі.
+vragen naar|питати про|Він питає про ціну.
+houden van|любити|Я люблю каву.
+geloven in|вірити в|Я вірю в тебе.
+beginnen met|починати з|Ми починаємо з уроку.
+stoppen met|кидати, припиняти|Він кидає палити.
+meedoen aan|брати участь у|Ти береш участь у вікторині?
+deelnemen aan|брати участь (офіційно)|Вони беруть участь у курсі.
+zich voorbereiden op|готуватися до|Ти маєш добре підготуватися до розмови.
+zich concentreren op|зосереджуватися на|Я зосереджуюся на роботі.
+zich interesseren voor|цікавитися|Я цікавлюся історією.
+zich zorgen maken over|хвилюватися про|Вона хвилюється за своїх дітей.
+rekenen op|розраховувати на|Ти можеш на мене розраховувати.
+vertrouwen op|довіряти|Я довіряю своїй команді.
+hopen op|сподіватися на|Я сподіваюся на гарну погоду.
+reageren op|реагувати на|Він не відповідає на моє повідомлення.
+antwoorden op|відповідати на|Ти можеш відповісти на запитання?
+voldoen aan|відповідати (вимогам)|Ти маєш відповідати умовам.
+bijdragen aan|робити внесок у|Я хочу зробити внесок у цей проєкт.
+meewerken aan|співпрацювати над|Усі разом працюють над планом.
+werken aan|працювати над|Я працюю над проєктом.
+twijfelen aan|сумніватися в|Я сумніваюся в його словах.
+de voorkeur geven aan|віддавати перевагу|Я віддаю перевагу чаю.
+zich aanpassen aan|пристосовуватися до|Ми маємо пристосуватися до нової ситуації.
+wennen aan|звикати до|Я звикаю до холодної погоди.
+vasthouden aan|триматися за|Він тримається своєї думки.
+herinneren aan|нагадувати про|Ця пісня нагадує мені про минуле.
+zich ergeren aan|дратуватися через|Мене дратує ця поведінка.
+lachen om|сміятися з|Ми сміємося з жарту.
+zich schamen voor|соромитися|Мені соромно за свою помилку.
+bedanken voor|дякувати за|Дякую тобі за допомогу.
+zorgen voor|піклуватися про|Вона піклується про матір.
+kiezen voor|обирати|Я обираю потяг.
+waarschuwen voor|попереджати про|Він попереджає про небезпеку.
+beschermen tegen|захищати від|Куртка захищає від холоду.
+bestaan uit|складатися з|Команда складається з п’яти людей.
+blijken uit|випливати з|Це видно з цифр.
+lijden aan|страждати на|Він страждає на безсоння.
+herstellen van|одужувати після|Вона одужує після операції.
+genieten van|насолоджуватися|Ми насолоджуємося сонцем.
+profiteren van|користуватися перевагами|Ти користуєшся знижкою.
+gebruikmaken van|користуватися|Я користуюся застосунком.
+afspreken met|домовлятися про зустріч з|Завтра я зустрічаюся з колегою.
+overleggen met|радитися з|Спершу нам потрібно це обговорити.
+samenwerken met|співпрацювати з|Ми співпрацюємо з муніципалітетом.
+vergelijken met|порівнювати з|Порівняй це з попереднім.
+omgaan met|справлятися з|Як ти справляєшся зі стресом?
+rekening houden met|брати до уваги|Ти маєш брати до уваги мешканців.
+te maken hebben met|мати відношення до|Це не має до тебе жодного відношення.
+instemmen met|погоджуватися з|Він погоджується з пропозицією.
+in verband staan met|бути пов’язаним з|Це пов’язано з аварією.
+zich bemoeien met|втручатися в|Не втручайся.
+beschikken over|мати у розпорядженні|У нашому розпорядженні є велика зала.
+gaan over|стосуватися|Ця зустріч стосується нових планів.
+klachten hebben over|мати скарги на|Вони мають скарги на їжу.
+zich verbazen over|дивуватися з|Я дивуюся ціні.
+beslissen over|вирішувати щодо|Хто вирішує щодо розкладу?
+discussiëren over|обговорювати|Ми обговорюємо політику.
+zich uitspreken over|висловлюватися про|Він висловлюється про план.
+onderhandelen over|вести переговори про|Вони торгуються про ціну.
+informeren naar|цікавитися, дізнаватися про|Я цікавлюся годинами роботи.
+verwijzen naar|направляти до|Лікар направляє мене до спеціаліста.
+verlangen naar|тужити за|Я тужу за літом.
+terugdenken aan|згадувати|Я часто згадую той час.
+zich richten op|орієнтуватися на|Компанія орієнтується на молодь.
+invloed hebben op|впливати на|Погода впливає на мій настрій.
+zich baseren op|спиратися на|Я спираюся на факти.
+leiden tot|призводити до|Це може призвести до проблем.
+zich beperken tot|обмежуватися|Ми маємо обмежитися найважливішими пунктами.
+behoren tot|належати до|Він належить до найкращих гравців.
+bijdragen tot|сприяти|Це сприяє успіху.
+overgaan tot|переходити до|Ми переходимо до голосування.
+zich verzetten tegen|виступати проти|Вони виступають проти плану.
+opkomen tegen|стати на захист проти|Він виступає проти несправедливості.
+waarschuwen tegen|застерігати від|Експерти застерігають від надмірної кількості цукру.
+aanlopen tegen|натрапляти на|Ми натрапляємо на проблему.
+zich verdedigen tegen|захищатися від|Він захищається від звинувачення.
+verschillen van|відрізнятися від|Моя думка відрізняється від твоєї.
+afwijken van|відхилятися від|Це відхиляється від плану.
+uitgaan van|виходити з|Ми виходимо з цих цифр.
+beschuldigen van|звинувачувати в|Його звинувачують у крадіжці.
+overtuigen van|переконувати в|Я переконую його в своїй ідеї.
+betwijfelen of|сумніватися, чи|Я сумніваюся, що він прийде.
+zich afvragen of|цікавитися, чи|Цікаво, чи це правда.
+ervan uitgaan dat|припускати, що|Я припускаю, що все буде добре.
+zich realiseren dat|усвідомлювати, що|Я усвідомлюю, що запізнююся.
+ervoor zorgen dat|подбати про те, щоб|Ми маємо подбати, щоб усі були вчасно.
+voorkomen dat|запобігати тому, щоб|Ми хочемо запобігти невдачі.
+verwachten dat|очікувати, що|Я очікую, що він зателефонує.
+vaststellen dat|констатувати, що|Ми констатуємо, що є помилка.
+concluderen dat|робити висновок, що|Я роблю висновок, що це працює.
+aangeven dat|вказувати, що|Він вказує, що потребує допомоги.`);
 function applyLang(){for(const v of BASE.concat(PREP,custom)){if(v.a0===undefined){v.a0=v.a;v.ea0=v.ea;v.en0=v.en}const k=cl(v.i),E=TX.en[k]||[],X=(TX[LG]||{})[k]||[];if(LG=="ar"){v.a=v.a0;v.ea=v.ea0;v.en=v.en0}else{v.a=X[0]||E[0]||v.en0||v.a0;v.ea=X[1]||E[1]||v.ea0;v.en=""}}}
 const UI=[
 ["=بطاقات","Cards","Kartlar","کارت‌ها"],["=اختبار","Quiz","Test","آزمون"],["=القائمة","List","Liste","فهرست"],["=تذكير","Reminders","Hatırlatıcı","یادآور"],
@@ -745,17 +883,27 @@ const UI=[
 ["^تصميم وتطوير صاحب","Designed and developed by the app owner. All rights reserved © 2026. Copying or distributing the app without permission is not allowed.","Uygulama sahibi tarafından tasarlanıp geliştirilmiştir. Tüm hakları saklıdır © 2026. İzinsiz kopyalanamaz veya dağıtılamaz.","طراحی و توسعه توسط مالک برنامه. کلیه حقوق محفوظ است © 2026. کپی یا توزیع بدون اجازه مجاز نیست."],
 ["تصميم وتطوير: ","Designed & developed by: ","Tasarım ve geliştirme: ","طراحی و توسعه: "],
 ["جميع الحقوق محفوظة","All rights reserved","Tüm hakları saklıdır","کلیه حقوق محفوظ است"],
-["وقت المراجعة","Time to review","Tekrar zamanı","وقت مرور"]];
+["وقت المراجعة","Time to review","Tekrar zamanı","وقت مرور"],
+["=إغلاق","Close","Kapat","بستن","Закрити"],["الإصدار ","Version ","Sürüm ","نسخه ","Версія "],
+["تعلّم أفعال الهولندية بلغتك","Learn Dutch verbs in your own language","Hollandaca fiilleri kendi dilinde öğren","افعال هلندی را به زبان خودتان یاد بگیرید","Вивчайте голландські дієслова своєю мовою"],
+["^إلى كل من تركوا","To all those who left their homeland, carrying their dreams into the unknown.","Vatanlarını terk eden, hayallerini bilinmeyene taşıyan herkese.","به همهٔ کسانی که وطن خود را ترک کردند و رؤیاهایشان را به ناشناخته‌ها بردند.","Усім, хто залишив рідну землю, несучи свої мрії в невідоме."]];
+const UKU=["Картки","Тест","Список","Нагадування","Голландські дієслова","Добре вивчено: ","🎉 Ви закінчили картки на сьогодні. Поверніться пізніше для повторення.","Натисніть, щоб побачити значення","Важко","Середньо","Легко","Залишилось сьогодні: ","Дієслово + прийменник","Відокремлюване дієслово","Вибір","Введення","Заповніть пропуск","Яке це голландське дієслово?","Введіть голландське дієслово","Перевірити","Правильно ✅","Правильно: ","Виберіть правильне слово","Далі","Чудово! 🌟","Добре, спробуйте ще раз 👍","Продовжуйте практику 💪","Новий тест","Недостатньо питань для цього режиму.","Пошук…","➕ Додати дієслово","Значення (вашою мовою)","hebben або zijn","Приклад речення голландською","Переклад речення","Зберегти","📥 Імпортувати список","Кожен рядок: infinitief,значення,verleden,deelwoord,h/z,речення,переклад (або розділяйте | чи Tab)","Імпорт","Введіть дієслово та його значення","Нагадування працюють лише в застосунку для Android (APK).","Увімкнути щоденні нагадування","Час нагадувань (до 4 разів на день):","Ви отримаєте сповіщення з випадковим словом; натискання відкриє тест. Розклад оновлюється щоразу, коли ви відкриваєте застосунок (наступні 7 днів).","Дозвольте сповіщення для застосунку в налаштуваннях телефону","Не вдалося встановити нагадування","Збережено","ℹ️ Про застосунок","Ім’я дизайнера / розробника","Розроблено власником застосунку. Усі права захищено © 2026. Копіювати чи поширювати без дозволу заборонено.","Розробка та дизайн: ","Усі права захищено","Час повторювати"];
+UKU.forEach((u,i)=>UI[i][4]=u);
 const PAT=[[/^تصميم وتطوير: (.*?)\. جميع الحقوق محفوظة © 2026\. لا يجوز نسخ التطبيق أو توزيعه دون إذن\.$/,"Designed and developed by $1. All rights reserved © 2026. Copying or distributing the app without permission is not allowed.","Tasarım ve geliştirme: $1. Tüm hakları saklıdır © 2026. İzinsiz kopyalanamaz veya dağıtılamaz.","طراحی و توسعه: $1. کلیه حقوق محفوظ است © 2026. کپی یا توزیع بدون اجازه مجاز نیست."],[/^السؤال (\d+) من (\d+)$/,"Question $1 of $2","Soru $1 / $2","سؤال $1 از $2"],[/^المتاح: (\d+) فعل$/,"Available: $1 verbs","Mevcut: $1 fiil","موجود: $1 فعل"],[/^تمت إضافة (\d+) فعل$/,"$1 verbs added","$1 fiil eklendi","$1 فعل اضافه شد"],[/^ما معنى: (.*)؟ اضغط لاختبار سريع$/,"What does “$1” mean? Tap for a quick quiz","“$1” ne demek? Hızlı test için dokun","«$1» یعنی چه؟ برای آزمون سریع بزنید"]];
+const UKP=["Розробка та дизайн: $1. Усі права захищено © 2026. Копіювати чи поширювати без дозволу заборонено.","Питання $1 з $2","Доступно: $1 дієслів","Додано дієслів: $1","Що означає «$1»? Натисніть для швидкого тесту"];
+PAT.forEach((p,i)=>p[4]=UKP[i]);
 const SUBS=UI.filter(r=>!"=^".includes(r[0][0])).sort((a,b)=>b[0].length-a[0].length);
-function tr(s){if(LG=="ar")return s;const i={en:1,tr:2,fa:3}[LG],t=s.trim();for(const p of PAT){const m=t.match(p[0]);if(m)return p[i].replace(/\$(\d)/g,(_,n)=>m[n])}for(const r of UI){if(r[0][0]=="="&&t==r[0].slice(1))return r[i];if(r[0][0]=="^"&&t.startsWith(r[0].slice(1)))return r[i]}for(const r of SUBS)s=s.split(r[0]).join(r[i]);return s}
+function tr(s){if(LG=="ar")return s;const i={en:1,tr:2,fa:3,uk:4}[LG],t=s.trim();for(const p of PAT){const m=t.match(p[0]);if(m)return p[i].replace(/\$(\d)/g,(_,n)=>m[n])}for(const r of UI){if(r[0][0]=="="&&t==r[0].slice(1))return r[i];if(r[0][0]=="^"&&t.startsWith(r[0].slice(1)))return r[i]}for(const r of SUBS)s=s.split(r[0]).join(r[i]);return s}
 function xlate(root){if(LG=="ar")return;try{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];let n;while(n=w.nextNode())ns.push(n);ns.forEach(n=>{if(/[\u0600-\u06FF]/.test(n.nodeValue))n.nodeValue=tr(n.nodeValue)});root.querySelectorAll("[placeholder]").forEach(e=>{e.placeholder=tr(e.placeholder)})}catch(e){}}
 const dr0=draw;draw=function(k){dr0(k);xlate(app)};
 const A0=window.alert.bind(window);window.alert=m=>A0(tr(String(m)));
-foot=function(){const o=OWN();$("#foot").textContent=tr("© 2026"+(o?" · تصميم وتطوير: "+o:"")+" · جميع الحقوق محفوظة")+" · v2.3"};
-function chrome(){const NA={study:"بطاقات",quiz:"اختبار",list:"القائمة",rem:"تذكير"},IC={study:"🗂️",quiz:"🧠",list:"📚",rem:"⏰"};document.querySelectorAll("nav button").forEach(b=>{b.innerHTML=`<span style="font-size:20px;display:block">${IC[b.dataset.t]}</span>`+tr(NA[b.dataset.t])});const br=document.querySelector(".brand");if(br)br.textContent=tr("أفعال هولندية");const h=document.querySelector(".top");if(h&&!h.querySelector(".lg"))h.insertAdjacentHTML("beforeend",'<button class="lg" onclick="pickLang()">🌐</button>');document.documentElement.setAttribute("dir",LG=="ar"||LG=="fa"?"rtl":"ltr");document.documentElement.setAttribute("lang",LG);document.title=tr("أفعال هولندية");if($("#foot"))foot()}
-function pickLang(){const o=document.createElement("div");o.id="lgo";o.innerHTML=`<div class="lgc"><h2>🌐 Language · اللغة · Dil · زبان</h2>${[["ar","العربية"],["en","English"],["tr","Türkçe"],["fa","فارسی"]].map(([c,n])=>`<button class="b" onclick="setLang('${c}')">${n}</button>`).join("")}</div>`;document.body.appendChild(o)}
+foot=function(){const o=OWN();$("#foot").textContent=tr("© 2026"+(o?" · تصميم وتطوير: "+o:"")+" · Maassluis · جميع الحقوق محفوظة")+" · v2.4"};
+function chrome(){const NA={study:"بطاقات",quiz:"اختبار",list:"القائمة",rem:"تذكير"},IC={study:"🗂️",quiz:"🧠",list:"📚",rem:"⏰"};document.querySelectorAll("nav button").forEach(b=>{b.innerHTML=`<span style="font-size:20px;display:block">${IC[b.dataset.t]}</span>`+tr(NA[b.dataset.t])});const br=document.querySelector(".brand");if(br)br.textContent=tr("أفعال هولندية");const h=document.querySelector(".top");if(h&&!h.querySelector(".lg"))h.insertAdjacentHTML("beforeend",'<button class="lg" onclick="pickLang()">🌐</button><button class="lg" onclick="showAbout()">ℹ️</button>');document.documentElement.setAttribute("dir",LG=="ar"||LG=="fa"?"rtl":"ltr");document.documentElement.setAttribute("lang",LG);document.title=tr("أفعال هولندية");if($("#foot"))foot()}
+function pickLang(){const o=document.createElement("div");o.id="lgo";o.innerHTML=`<div class="lgc"><h2>🌐 Language · اللغة · Dil · زبان</h2>${[["ar","العربية"],["en","English"],["tr","Türkçe"],["fa","فارسی"],["uk","Українська"]].map(([c,n])=>`<button class="b" onclick="setLang('${c}')">${n}</button>`).join("")}</div>`;document.body.appendChild(o)}
 function setLang(c){const o=$("#lgo");if(o)o.remove();LG=c;S.set("lang",c);applyLang();quiz=null;chrome();draw();schedule()}
+function showAbout(){const old=$("#abo");if(old)old.remove();const o=document.createElement("div");o.id="abo";const own=OWN();
+o.innerHTML=`<div class="abc"><button class="x" onclick="$('#abo').remove()">✕</button><div class="ico">🇳🇱</div><h2>أفعال هولندية</h2><div class="tg">تعلّم أفعال الهولندية بلغتك</div><div class="ver">الإصدار 2.4</div><div class="ln"></div><p class="ded">إلى كل من تركوا أوطانهم، حاملين أحلامهم إلى المجهول.</p><div class="ln"></div><div class="by">تصميم وتطوير: ${esc(own)}</div><div class="pl">Maassluis, 2026</div><div class="cp">© 2026 · جميع الحقوق محفوظة</div>${LOCKED?"":`<input id="ow" placeholder="اسم المصمم / المطوّر" value="${esc(own)}"><button class="b" onclick="S.set('owner',$('#ow').value.trim());foot();showAbout()">حفظ</button>`}<button class="b g" onclick="$('#abo').remove()">إغلاق</button></div>`;
+document.body.appendChild(o);xlate(o)}
 applyLang();dress();chrome();pick();draw();initRem();if(!S.get("lang",null))pickLang();
 </script>
 </body>
